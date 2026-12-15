@@ -4,10 +4,10 @@ import './SplitFlapText.css';
 const CHARSETS = {
   alpha: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
   alphanumeric: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
-  numeric: '0123456789'
+  numeric: '0123456789',
 };
 
-const resolveCharset = charset => {
+const resolveCharset = (charset) => {
   if (CHARSETS[charset]) return CHARSETS[charset];
   return typeof charset === 'string' && charset.length > 0 ? charset : CHARSETS.alphanumeric;
 };
@@ -19,16 +19,16 @@ const normalizePhrase = (phrase, width) => {
 
 let nextTileId = 0;
 
-const createTiles = phrase =>
-  phrase.split('').map(char => ({
+const createTiles = (phrase) =>
+  phrase.split('').map((char) => ({
     id: `tile-${nextTileId++}`,
     current: char,
     next: char,
     flipping: false,
-    tick: 0
+    tick: 0,
   }));
 
-const sampleChar = charset => charset.charAt(Math.floor(Math.random() * charset.length)) || ' ';
+const sampleChar = (charset) => charset.charAt(Math.floor(Math.random() * charset.length)) || ' ';
 
 const buildSequence = (target, flips, charset) => {
   const steps = [];
@@ -63,10 +63,7 @@ const SplitFlapText = ({
     return phrases.reduce((max, phrase) => Math.max(max, phrase.length), 1);
   }, [text, phrases]);
 
-  const normalizedPhrases = useMemo(
-    () => phrases.map(phrase => normalizePhrase(phrase, width)),
-    [phrases, width]
-  );
+  const normalizedPhrases = useMemo(() => phrases.map((phrase) => normalizePhrase(phrase, width)), [phrases, width]);
 
   const [tiles, setTiles] = useState(() => createTiles(normalizedPhrases[0] || ''));
 
@@ -87,7 +84,7 @@ const SplitFlapText = ({
     const safeFlips = Math.max(0, Math.floor(flipsPerChar));
     const activeCharset = resolveCharset(charset);
 
-    const animateTo = targetPhrase => {
+    const animateTo = (targetPhrase) => {
       if (prefersReducedMotion) {
         setTiles(createTiles(targetPhrase));
         currentTextRef.current = targetPhrase;
@@ -109,20 +106,20 @@ const SplitFlapText = ({
             sequence: buildSequence(targetChar, safeFlips, activeCharset),
             start: index * safeStaggerMs,
             step: -1,
-            done: false
+            done: false,
           };
         })
         .filter(Boolean);
 
       const startedAt = performance.now();
 
-      const tick = now => {
+      const tick = (now) => {
         if (cancelled) return;
 
         const elapsed = now - startedAt;
         const updates = [];
 
-        plans.forEach(plan => {
+        plans.forEach((plan) => {
           const localElapsed = elapsed - plan.start;
           const step = Math.floor(localElapsed / safeFlipMs);
 
@@ -131,33 +128,33 @@ const SplitFlapText = ({
               index: plan.index,
               current: step === 0 ? plan.from : plan.sequence[step - 1],
               next: plan.sequence[step],
-              done: false
+              done: false,
             });
           }
         });
 
         if (updates.length > 0) {
-          setTiles(prev => {
+          setTiles((prev) => {
             const next = [...prev];
-            updates.forEach(u => {
+            updates.forEach((u) => {
               next[u.index] = {
                 id: prev[u.index].id,
                 current: u.current,
                 next: u.next,
                 flipping: true,
-                tick: prev[u.index].tick + 1
+                tick: prev[u.index].tick + 1,
               };
             });
             return next;
           });
         } else {
           currentTextRef.current = targetPhrase;
-          setTiles(prev =>
-            prev.map(tile => ({
+          setTiles((prev) =>
+            prev.map((tile) => ({
               ...tile,
               current: tile.next,
-              flipping: false
-            }))
+              flipping: false,
+            })),
           );
           rafRef.current = null;
           return;
@@ -179,21 +176,24 @@ const SplitFlapText = ({
 
   return (
     <div className={`split-flap-text ${className}`} style={style} {...props}>
-      {tiles.map(tile => (
-        <span key={tile.id} className="split-flap-text__tile" aria-hidden="true">
-          <span className="split-flap-text__half split-flap-text__half--top">
-            <span className="split-flap-text__char">{tile.current}</span>
+      {tiles.map((tile) => (
+        <span key={tile.id} className='split-flap-text__tile' aria-hidden='true'>
+          <span className='split-flap-text__half split-flap-text__half--top'>
+            <span className='split-flap-text__char'>{tile.current}</span>
           </span>
-          <span className="split-flap-text__half split-flap-text__half--bottom">
-            <span className="split-flap-text__char">{tile.next}</span>
+          <span className='split-flap-text__half split-flap-text__half--bottom'>
+            <span className='split-flap-text__char'>{tile.next}</span>
           </span>
           {tile.flipping && (
             <>
-              <span key={`${tile.id}-front-${tile.tick}`} className="split-flap-text__flap split-flap-text__flap--front">
-                <span className="split-flap-text__char">{tile.current}</span>
+              <span
+                key={`${tile.id}-front-${tile.tick}`}
+                className='split-flap-text__flap split-flap-text__flap--front'
+              >
+                <span className='split-flap-text__char'>{tile.current}</span>
               </span>
-              <span key={`${tile.id}-back-${tile.tick}`} className="split-flap-text__flap split-flap-text__flap--back">
-                <span className="split-flap-text__char">{tile.next}</span>
+              <span key={`${tile.id}-back-${tile.tick}`} className='split-flap-text__flap split-flap-text__flap--back'>
+                <span className='split-flap-text__char'>{tile.next}</span>
               </span>
             </>
           )}

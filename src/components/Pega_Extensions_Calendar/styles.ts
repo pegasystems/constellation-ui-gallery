@@ -5,7 +5,6 @@ export const CalendarSurface = styled.div(({ theme }) => {
     --calendar-accent: ${theme.base.palette['brand-primary']};
     --calendar-border: ${theme.base.palette['border-line']};
     --calendar-surface: ${theme.base.palette['background-color']};
-
     position: relative;
     overflow: hidden;
     border: 0.0625rem solid var(--calendar-border);
@@ -50,7 +49,7 @@ export const CalendarSurface = styled.div(({ theme }) => {
     }
 
     .fc .fc-button:hover {
-      transform: translateY(-1px);
+      transform: translateY(-0.0625rem);
       box-shadow: 0 0.25rem 0.75rem color-mix(in srgb, var(--calendar-accent) 18%, transparent);
     }
 
@@ -80,7 +79,7 @@ export const CalendarSurface = styled.div(({ theme }) => {
       min-width: 1.75rem;
       height: 1.75rem;
       margin: 0.25rem;
-      border-radius: 999px;
+      border-radius: 62.4375rem;
       background: var(--calendar-accent);
       color: white;
       font-weight: 700;

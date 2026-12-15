@@ -23,7 +23,7 @@ export default function PegaExtensionsSplitFlapText({
       text={text}
       className={className}
       aria-label={text}
-      role="status"
+      role='status'
       style={{ ...getSplitFlapTextStyle({ tileColor, textColor, tileRadius, gap, fontSize }), ...style }}
     />
   );

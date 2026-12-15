@@ -9,15 +9,24 @@ The Profile Card widget presents a case contact, customer, operator, or other pe
 
 <Primary />
 
+## Add and configure in Pega
+
+After publishing the updated component library to your application ruleset, edit a case view or page in App Studio. Add **Profile Card** from **Widgets**, then use the widget's **Settings** (gear) button.
+
+Select local fields for **Name**, **Title**, **Handle**, and **Status** using the property pickers. For a case attachment field such as **Driving Licence**, select it in **Attachment field**. Save the settings and the view. The settings gear is provided by Pega's view editor.
+
+Existing widget instances retain their saved settings: reopen the gear and replace any old sample values or mappings. If Profile Card is missing from Widgets, verify that the updated library is published to a ruleset/version included in the application, then reload App Studio.
+
 ## Image property mapping
 
-Configure **Image property** with the name of a property on the current case or page, for example `ProfileImage`. The widget resolves the mapped value in this order:
+Select the current case or page field in **Image property**, for example `ProfileImage`. Pega supplies its resolved value; explicit references such as `@P .ProfileImage` are also supported. The widget resolves the mapped value in this order:
 
 1. A direct `https://` or `data:image/...` value is rendered immediately.
 2. A Pega image or asset key is resolved with the platform asset loader.
-3. If no usable image is available, the card displays initials derived from **Name**.
+3. If no image property value exists, the latest matching case attachment is loaded using **Image attachment category** and optional **Image attachment filename**.
+4. If no usable image is available, the card displays initials derived from **Name**.
 
-For uploaded images, store the uploaded image value in the configured property and provide that property name as **Image property**. The exact value shape depends on how the upload component stores the image; URL, data URI, and Pega asset-key values are supported by this widget.
+Pega attachment fields are not scalar case properties, so they do not appear in the normal property picker. **Attachment field** lists the attachment fields used by the Motor Insurance Claim case type. Choosing **Driving Licence** maps to its `DrivingLicence` attachment category and takes priority over the other image settings. The widget reads the case attachment list and downloads the latest attachment in that exact category. For another case type, leave **Attachment field** at its default and enter that field's category in **Other attachment category**. **Attachment record property (advanced)** remains available when a case property contains an attachment record or ID.
 
 ## Configuration
 

@@ -1,0 +1,130 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as DemoStories from './demo.stories';
+
+<Meta of={DemoStories} />
+
+# Case Type Explorer
+
+An architecture map of a case type, in the style of a repository diagram. From the top down it shows:
+
+1. **Application**: label, name and version, from the environment (for example `MotorIns · v01.01.01`).
+2. **Case type**: name, class, and the number of rules and rule types.
+3. **Lifecycle**: the case's real stages, from the case itself. Primary stages appear in order with arrows; alternate stages sit below them. The current stage is filled and completed stages are ticked.
+4. **Layers**: the rules of the class, grouped by what they do:
+   - Process
+   - Experience
+   - Communication
+   - Decisions
+   - Integration & automation
+   - Data model, as the foundation
+   - Other rules, for anything the explorer does not place, so nothing is hidden
+
+Select any box to open its details on the right:
+
+| Box       | What the details show                                                           |
+| --------- | ------------------------------------------------------------------------------- |
+| Stage     | Its status, entry time, and the flows named after it (labelled as a name match) |
+| Layer     | What the layer does and its rule types                                          |
+| Rule type | Every rule of that type                                                         |
+| Rule      | Its **version history**, newest first                                           |
+
+## Summaries
+
+The case type details open with **What this case type does**, built from the stages and rules. Each rule's details start with a **Summary** that gives:
+
+- the rule's name in words;
+- what that rule type is for;
+- its Pega description, when the report returns `pyDescription` or `pyUsage`;
+- the stage it matches, for flows;
+- same-named rules in other types.
+
+These summaries come only from data, so they work for any case type. They say what a rule is for, not what its code does.
+
+For summaries of the rule's content, set **AI summary data page**. That is a data page you build in Pega, for example on a Connect-GenAI rule. It takes the parameter `RuleKey` (the rule's instance key) and returns a text property `Summary`. The widget:
+
+- asks for one rule at a time, only when you open it;
+- keeps the answer for the session;
+- labels it as AI;
+- shows a failure in place, with **Try again**.
+
+The widget never sends rule content anywhere itself.
+
+## Open a rule
+
+Each rule has **Open**, **Copy name** and, when known, **Copy key**.
+
+By default, **Open** does three things:
+
+1. copies the rule name;
+2. opens Infinity Studio in a separate session on the same server, so the studio you already have open is not replaced;
+3. tells you to paste the name into the studio search.
+
+Pega has no public API for opening a rule form from a Constellation portal. Servers that accept only encrypted URLs also refuse direct rule links.
+
+If your server does allow a direct link, set **Open link for a rule** to a template. The tokens are `{app}`, `{key}`, `{name}`, `{type}` and `{class}`. Only links to the same server are followed. Set it to `none` to hide Open, for example on Launchpad, which has no studio.
+
+## Versions
+
+The inventory can hold several instances of one rule, with the same type, class and name. The explorer groups them into one rule with a version list. Each version shows its time from `pzInsKey`, its key, and, when the report returns them, `pyRuleSet`, `pyRuleSetVersion` and `pxUpdateOperator`.
+
+Add those three columns to the inventory report to see ruleset versions and authors.
+
+## Lines in the diagram
+
+- **Solid lines** come from data: the application contains the case type, and stages follow each other.
+- **Dashed lines** describe how Pega connects the layers, for example "assignments show views". They are platform behaviour, not references traced in your rules.
+
+The inventory does not record which rule references which, so the explorer draws no rule-to-rule dependencies. It does not guess them either.
+
+## Data
+
+The default data page is `D_CaseTypeExplorer`. Configure it in Pega as follows:
+
+- A read-only **List** data page of `Data-Rule-Summary`, sourced from a report definition, with no parameters.
+- The report must return:
+  - `pyClass` (rule type)
+  - `pyRuleName`
+  - `pyClassName` (applies to)
+  - `pzInsKey`
+- Filter the report to your application's rulesets, and set its row limit above the number of rules.
+
+The widget reads the data page with the data view API. If that fails, it tries the data page API.
+
+You can also import **rule XML** files exported from Pega. The import:
+
+- reads every file in the browser;
+- uses the good files;
+- lists the files it could not use and why;
+- ignores files over 25 MB.
+
+## When something goes wrong
+
+| Situation                                             | What the widget does                                              |
+| ----------------------------------------------------- | ----------------------------------------------------------------- |
+| No access (401/403)                                   | Names the access problem and the fix; offers Retry and XML import |
+| Data page not found (404)                             | Asks you to check the name in the settings                        |
+| Request rejected (400/422)                            | Explains the data page must be a list with no parameters          |
+| Server error, network error, or no answer within 30 s | Says which, and offers Retry                                      |
+| Rows that are not rules                               | Skips them and shows how many, with the reasons                   |
+| Inventory cut short (`hasMoreResults`)                | Warns that some rules are missing                                 |
+| The case class has no rules                           | Shows the best-matching class and says so                         |
+| Not on a case                                         | Leaves the lifecycle empty and explains why                       |
+| The diagram fails to draw                             | Shows the same data as a table                                    |
+| Clipboard blocked                                     | Downloads the Mermaid source instead                              |
+
+In each failed case, **Details** lists each API attempt with its HTTP status and the server's message. If you reload and it fails, the last loaded rules stay visible, with a warning.
+
+## Using the diagram
+
+- Drag to pan; press Ctrl (or ⌘) with the mouse wheel to zoom. You can also use the + / − / fit buttons.
+- With the diagram focused, the arrow keys pan, `+` and `-` zoom, and `0` fits it.
+- Press Tab to move through the boxes, and Enter to open one.
+- **Search** dims the parts of the diagram that do not match and lists the matching rules.
+- **Table view** shows the same content as accessible tables.
+- **Copy Mermaid** copies the diagram as Mermaid source. **Export SVG** downloads the diagram.
+
+<Primary />
+
+<Controls />
+
+<Stories />

@@ -1,0 +1,87 @@
+{
+    "name": "Pega_Extensions_RequirementChecklist",
+    "label": "Requirement checklist",
+    "description": "A persistent, animated checklist for collecting required case details.",
+    "organization": "Pega",
+    "version": "5.0.4",
+    "library": "Extensions",
+    "allowedApplications": [],
+    "componentKey": "Pega_Extensions_RequirementChecklist",
+    "type": "Widget",
+    "subtype": [
+        "PAGE",
+        "CASE"
+    ],
+    "properties": [
+        {
+            "name": "title",
+            "label": "Checklist title",
+            "format": "TEXT",
+            "defaultValue": "Requirements checklist"
+        },
+        {
+            "name": "description",
+            "label": "Checklist description",
+            "format": "TEXT",
+            "defaultValue": "Complete each item before moving the case forward."
+        },
+        {
+            "name": "items",
+            "label": "Requirements (one per line)",
+            "format": "TEXT",
+            "defaultValue": "Collect customer identity\nConfirm contact details\nCollect required documents\nComplete final review"
+        },
+        {
+            "name": "completedItemsProperty",
+            "label": "Completed items property",
+            "format": "PROPERTY",
+            "defaultValue": "@P .CompletedRequirements"
+        },
+        {
+            "name": "persistCompletion",
+            "label": "Save completion to case",
+            "format": "BOOLEAN",
+            "defaultValue": true
+        },
+        {
+            "name": "disabled",
+            "label": "Disable checklist",
+            "format": "BOOLEAN",
+            "defaultValue": false
+        },
+        {
+            "label": "Conditions",
+            "format": "GROUP",
+            "properties": [
+                {
+                    "name": "visibility",
+                    "label": "Visibility",
+                    "format": "VISIBILITY"
+                }
+            ]
+        },
+        {
+            "format": "LABEL",
+            "label": "About",
+            "name": "PegaAboutLabel",
+            "variant": "h3"
+        },
+        {
+            "format": "LABEL",
+            "label": "Pega_Extensions 5.0.4, Tue Dec 08 2026, 26.1.1-105720",
+            "name": "PegaAboutData",
+            "variant": "primary"
+        }
+    ],
+    "defaultConfig": {
+        "title": "Requirements checklist",
+        "description": "Complete each item before moving the case forward.",
+        "items": "Collect customer identity\nConfirm contact details\nCollect required documents\nComplete final review",
+        "completedItemsProperty": "@P .CompletedRequirements",
+        "persistCompletion": true,
+        "disabled": false
+    },
+    "buildDate": "2026-12-08T04:59:16.732Z",
+    "infinityVersion": "26.1.1-105720",
+    "packageCosmosVersion": "9.23.4"
+}

@@ -16,32 +16,72 @@
         {
             "name": "name",
             "label": "Name",
-            "format": "PROPERTY",
-            "defaultValue": "@P .CustomerName"
+            "format": "PROPERTY"
         },
         {
             "name": "title",
             "label": "Title",
-            "format": "PROPERTY",
-            "defaultValue": "@P .CustomerType"
+            "format": "PROPERTY"
         },
         {
             "name": "handle",
             "label": "Handle",
-            "format": "PROPERTY",
-            "defaultValue": "@P .CustomerID"
+            "format": "PROPERTY"
         },
         {
             "name": "status",
             "label": "Status",
-            "format": "PROPERTY",
-            "defaultValue": "@P .CaseStatus"
+            "format": "PROPERTY"
         },
         {
             "name": "imageProperty",
             "label": "Image property",
-            "format": "PROPERTY",
-            "defaultValue": "@P .ProfileImage"
+            "format": "PROPERTY"
+        },
+        {
+            "name": "imageAttachmentProperty",
+            "label": "Attachment record property (advanced)",
+            "format": "PROPERTY"
+        },
+        {
+            "name": "attachmentField",
+            "label": "Attachment field",
+            "format": "SELECT",
+            "defaultValue": "",
+            "source": [
+                {
+                    "key": "",
+                    "value": "Use attachment category below"
+                },
+                {
+                    "key": "DrivingLicence",
+                    "value": "Driving Licence"
+                },
+                {
+                    "key": "PoliceReport",
+                    "value": "Police Report"
+                },
+                {
+                    "key": "ReportEstimateAttach",
+                    "value": "Report Estimate Attach"
+                },
+                {
+                    "key": "VehiclePhotographs",
+                    "value": "Vehicle Photographs"
+                }
+            ]
+        },
+        {
+            "name": "imageAttachmentCategory",
+            "label": "Other attachment category",
+            "format": "TEXT",
+            "defaultValue": "Image"
+        },
+        {
+            "name": "imageAttachmentName",
+            "label": "Image attachment filename",
+            "format": "TEXT",
+            "defaultValue": ""
         },
         {
             "name": "showUserInfo",
@@ -74,21 +114,23 @@
         },
         {
             "format": "LABEL",
-            "label": "Pega_Extensions 5.0.4, Sat Sep 19 2026, 26.1.1-105720",
+            "label": "Pega_Extensions 5.0.4, Tue Dec 08 2026, 26.1.1-105720",
             "name": "PegaAboutData",
             "variant": "primary"
         }
     ],
     "defaultConfig": {
-        "name": "Javi A. Torres",
-        "title": "Software Engineer",
-        "handle": "javicodes",
-        "status": "Online",
-        "imageProperty": "ProfileImage",
+        "name": "",
+        "title": "",
+        "handle": "",
+        "status": "",
+        "imageProperty": "",
+        "imageAttachmentProperty": "",
+        "attachmentField": "",
         "showUserInfo": true,
         "enableTilt": true
     },
-    "buildDate": "2026-09-19T08:44:48.114Z",
+    "buildDate": "2026-12-08T04:59:16.019Z",
     "infinityVersion": "26.1.1-105720",
     "packageCosmosVersion": "9.23.4"
 }

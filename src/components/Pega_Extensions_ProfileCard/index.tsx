@@ -15,12 +15,16 @@ import {
 import '../shared/create-nonce';
 
 export type ProfileCardProps = {
-  name: string;
+  name?: string | number | null;
   title?: string;
   handle?: string;
   status?: string;
-  imageProperty?: string;
+  imageProperty?: unknown;
+  imageAttachmentProperty?: unknown;
+  attachmentField?: string;
   imageUrl?: string;
+  imageAttachmentCategory?: string;
+  imageAttachmentName?: string;
   showUserInfo?: boolean;
   enableTilt?: boolean;
   enableMobileTilt?: boolean;
@@ -29,8 +33,7 @@ export type ProfileCardProps = {
 };
 
 const isDirectImageSource = (value: string) =>
-  /^(data:image\/|blob:|https?:\/\/|\/)/i.test(value) ||
-  /^(?:\/9j\/|iVBORw0KGgo|R0lGOD|PHN2Zy)/.test(value);
+  /^(data:image\/|blob:|https?:\/\/|\/)/i.test(value) || /^(?:\/9j\/|iVBORw0KGgo|R0lGOD|PHN2Zy)/.test(value);
 
 const getPropertyReference = (value: string) => {
   const trimmedValue = value.trim();
@@ -38,11 +41,16 @@ const getPropertyReference = (value: string) => {
   return trimmedValue.startsWith('.') ? trimmedValue : '';
 };
 
-const resolveConfiguredValue = (value: string, pConnect: typeof PConnect) => {
-  const propertyReference = getPropertyReference(value);
-  if (!propertyReference) return value.trim();
-  return String(pConnect.getValue(propertyReference) ?? '').trim();
+// PROPERTY settings normally arrive resolved by Pega. Only explicit references
+// need a lookup; a resolved URL, asset key or attachment object is already a value.
+const resolvePropertyValue = (value: unknown, pConnect: typeof PConnect): unknown => {
+  if (typeof value !== 'string') return value;
+  const reference = getPropertyReference(value);
+  return reference ? pConnect.getValue(reference) : value;
 };
+
+const resolveConfiguredValue = (value: unknown, pConnect: typeof PConnect) =>
+  String(resolvePropertyValue(value, pConnect) ?? '').trim();
 
 const getImageSource = (value: unknown): string => {
   if (typeof value === 'string') return value.trim();
@@ -56,6 +64,82 @@ const getImageSource = (value: unknown): string => {
   }
 
   return '';
+};
+
+const getAttachmentId = (value: unknown): string => {
+  if (typeof value === 'string') return value.trim();
+  if (!value || typeof value !== 'object') return '';
+  const attachment = value as Record<string, unknown>;
+  return String(
+    attachment.ID ||
+      attachment.id ||
+      attachment[getMappedKey('pyGUID')] ||
+      attachment[getMappedKey('pzInsKey')] ||
+      attachment.key ||
+      attachment[getMappedKey('pyID')] ||
+      attachment[getMappedKey('pzFileName')] ||
+      '',
+  ).trim();
+};
+
+const getAttachmentValues = (value: unknown): Array<Record<string, unknown>> => {
+  if (!value) return [];
+  if (Array.isArray(value)) {
+    return value.filter((item) => item && typeof item === 'object') as Array<Record<string, unknown>>;
+  }
+  if (typeof value === 'object') {
+    return [value as Record<string, unknown>];
+  }
+  return [];
+};
+
+export const selectAttachmentCandidate = (
+  value: unknown,
+  imageAttachmentCategory = '',
+  imageAttachmentName = '',
+): Record<string, unknown> | undefined => {
+  const records = getAttachmentValues(value);
+  const desiredCategory = imageAttachmentCategory.trim().toLowerCase();
+  const desiredName = imageAttachmentName.trim().toLowerCase();
+
+  const matches = records.filter((record) => {
+    const category = String(
+      record[getMappedKey('pyCategory')] || record.category || record[getMappedKey('pyFileCategory')] || '',
+    ).toLowerCase();
+    const name = String(
+      record.fileName || record.name || record[getMappedKey('pyFileName')] || record[getMappedKey('pzFileName')] || '',
+    ).toLowerCase();
+    const mimeType = String(record.mimeType || record[getMappedKey('pyMimeType')] || '').toLowerCase();
+    const categoryMatches =
+      !desiredCategory ||
+      category === desiredCategory ||
+      (desiredCategory === 'image' && mimeType.startsWith('image/'));
+    const nameMatches = !desiredName || name === desiredName || name.includes(desiredName);
+    return categoryMatches && nameMatches;
+  });
+
+  return matches.length > 0
+    ? matches.sort((left, right) => {
+        const leftTime = String(left[getMappedKey('pxCreateDateTime')] || left.createTime || '').toLowerCase();
+        const rightTime = String(right[getMappedKey('pxCreateDateTime')] || right.createTime || '').toLowerCase();
+        return rightTime.localeCompare(leftTime);
+      })[0]
+    : undefined;
+};
+
+const decodeAttachmentContent = (content: any, mimeType: string) => {
+  if (content?.data instanceof Blob) return content.data;
+  if (content?.data instanceof ArrayBuffer) return new Blob([content.data], { type: mimeType });
+
+  const data = String(content?.data || '');
+  const encoding = content?.headers?.['content-transfer-encoding'];
+  if (encoding === 'base64') {
+    const binary = window.atob(data);
+    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+    return new Blob([bytes], { type: mimeType });
+  }
+
+  return new Blob([data], { type: mimeType });
 };
 
 const getInitials = (name: string) =>
@@ -73,7 +157,11 @@ export const PegaExtensionsProfileCard = (props: ProfileCardProps) => {
     handle = '',
     status = '',
     imageProperty = '',
+    imageAttachmentProperty = '',
+    attachmentField = '',
     imageUrl = '',
+    imageAttachmentCategory = 'Image',
+    imageAttachmentName = '',
     showUserInfo = true,
     enableTilt = true,
     enableMobileTilt = false,
@@ -82,38 +170,110 @@ export const PegaExtensionsProfileCard = (props: ProfileCardProps) => {
   } = props;
   const shellRef = useRef<HTMLElement>(null);
   const pConnect = getPConnect();
-  const displayName = resolveConfiguredValue(name, pConnect);
-  const displayTitle = resolveConfiguredValue(title, pConnect);
-  const displayHandle = resolveConfiguredValue(handle, pConnect);
-  const displayStatus = resolveConfiguredValue(status, pConnect);
+  const profileValues = {
+    name: resolveConfiguredValue(name, pConnect),
+    title: resolveConfiguredValue(title, pConnect),
+    handle: resolveConfiguredValue(handle, pConnect),
+    status: resolveConfiguredValue(status, pConnect),
+  };
   const [resolvedImageUrl, setResolvedImageUrl] = useState(imageUrl);
+  const showMetadata = showUserInfo === true || String(showUserInfo) === 'true';
+  const tiltEnabled = enableTilt === true || String(enableTilt) === 'true';
 
   useEffect(() => {
     let objectUrl = '';
     let cancelled = false;
-    const imagePropertyReference = getPropertyReference(imageProperty);
-    const mappedProperty = imagePropertyReference ? '' : imageProperty.trim() ? getMappedKey(imageProperty.trim()) : '';
-    const propertyValue = imagePropertyReference
-      ? pConnect.getValue(imagePropertyReference)
-      : mappedProperty
-        ? pConnect.getValue(mappedProperty)
-        : '';
-    const imageValue = getImageSource(imageUrl || propertyValue);
+    const currentPConnect = getPConnect();
+    setResolvedImageUrl('');
+    const cleanup = () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+    const propertyValue = resolvePropertyValue(imageProperty, currentPConnect);
+    const attachmentPropertyValue = resolvePropertyValue(imageAttachmentProperty, currentPConnect);
+    const attachmentCategory = attachmentField.trim() || imageAttachmentCategory;
 
-    setResolvedImageUrl(
-      isDirectImageSource(imageValue)
-        ? imageValue.startsWith('data:image/') || imageValue.startsWith('blob:') || imageValue.startsWith('/') || imageValue.startsWith('http')
-          ? imageValue
-          : `data:image/*;base64,${imageValue}`
-        : '',
+    const attachmentCandidate = selectAttachmentCandidate(
+      attachmentPropertyValue || propertyValue,
+      attachmentCategory,
+      imageAttachmentName,
     );
-    if (!imageValue || isDirectImageSource(imageValue)) return undefined;
+    const imageValue = getImageSource(imageUrl || propertyValue || attachmentPropertyValue);
+    const attachmentId = getAttachmentId(attachmentCandidate || propertyValue || attachmentPropertyValue);
+
+    const loadAttachmentImage = async (attachment: any) => {
+      const attachmentUtils = PCore?.getAttachmentUtils?.();
+      if (!attachmentUtils?.downloadAttachment || !attachment?.ID) return;
+
+      try {
+        const content: any = await attachmentUtils.downloadAttachment(
+          attachment.ID,
+          currentPConnect.getContextName(),
+          attachment.responseType,
+        );
+        if (cancelled) return;
+        const responseHeaders = content?.headers || {};
+        const mimeType = attachment.mimeType || responseHeaders['content-type'] || 'image/*';
+        objectUrl = URL.createObjectURL(decodeAttachmentContent(content, mimeType));
+        setResolvedImageUrl(objectUrl);
+      } catch {
+        if (!cancelled) setResolvedImageUrl('');
+      }
+    };
+
+    const loadCaseAttachment = async () => {
+      const attachmentUtils = PCore?.getAttachmentUtils?.();
+      if (!attachmentUtils?.getCaseAttachments) return;
+      const caseId = currentPConnect.getValue(PCore.getConstants().CASE_INFO.CASE_INFO_ID);
+      if (!caseId || !attachmentUtils?.getCaseAttachments) return;
+
+      try {
+        const attachments = await attachmentUtils.getCaseAttachments(caseId, currentPConnect.getContextName());
+        const imageAttachment = selectAttachmentCandidate(attachments, attachmentCategory, imageAttachmentName);
+
+        if (!cancelled && imageAttachment) await loadAttachmentImage(imageAttachment);
+      } catch {
+        if (!cancelled) setResolvedImageUrl('');
+      }
+    };
+
+    if (attachmentField.trim()) {
+      void loadCaseAttachment();
+      return cleanup;
+    }
+
+    if (!imageUrl && attachmentPropertyValue && attachmentId && !isDirectImageSource(imageValue)) {
+      void loadAttachmentImage({
+        ...((attachmentCandidate || propertyValue || attachmentPropertyValue) as Record<string, unknown>),
+        ID: attachmentId,
+      });
+      return cleanup;
+    } else if (!imageUrl && !imageValue && !attachmentId) {
+      void loadCaseAttachment();
+      return cleanup;
+    }
+
+    if (imageValue && isDirectImageSource(imageValue)) {
+      setResolvedImageUrl(
+        imageValue.startsWith('data:image/') ||
+          imageValue.startsWith('blob:') ||
+          imageValue.startsWith('/') ||
+          imageValue.startsWith('http')
+          ? imageValue
+          : `data:image/*;base64,${imageValue}`,
+      );
+      return () => {
+        cancelled = true;
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+      };
+    }
+    if (!imageValue && !attachmentId) return cleanup;
 
     const assetLoader = PCore?.getAssetLoader?.();
-    if (!assetLoader?.getSvcImage) return undefined;
+    if (!assetLoader?.getSvcImage) return cleanup;
 
     assetLoader
-      .getSvcImage(imageValue)
+      .getSvcImage(imageValue || attachmentId)
       .then((blob: Blob) => {
         if (cancelled) return;
         objectUrl = URL.createObjectURL(blob);
@@ -127,11 +287,19 @@ export const PegaExtensionsProfileCard = (props: ProfileCardProps) => {
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [imageProperty, imageUrl, pConnect]);
+  }, [
+    getPConnect,
+    attachmentField,
+    imageAttachmentCategory,
+    imageAttachmentName,
+    imageAttachmentProperty,
+    imageProperty,
+    imageUrl,
+  ]);
 
   useEffect(() => {
     const shell = shellRef.current;
-    if (!shell || !enableTilt) return undefined;
+    if (!shell || !tiltEnabled) return undefined;
 
     const handlePointerMove = (event: PointerEvent) => {
       const bounds = shell.getBoundingClientRect();
@@ -153,37 +321,37 @@ export const PegaExtensionsProfileCard = (props: ProfileCardProps) => {
       shell.removeEventListener('pointermove', handlePointerMove);
       shell.removeEventListener('pointerleave', resetTilt);
     };
-  }, [enableTilt]);
+  }, [tiltEnabled]);
 
   return (
     <ProfileCardShell
       ref={shellRef}
       className={className}
-      enableTilt={enableTilt || enableMobileTilt}
-      aria-label={`${displayName}${displayTitle ? `, ${displayTitle}` : ''}`}
+      $enableTilt={tiltEnabled || enableMobileTilt}
+      aria-label={`${profileValues.name}${profileValues.title ? `, ${profileValues.title}` : ''}`}
     >
       <ProfileCardImageFrame>
         {resolvedImageUrl ? (
           <ProfileCardImage
             src={resolvedImageUrl}
-            alt={`${displayName || 'Profile'} profile`}
+            alt={`${profileValues.name || 'Profile'} profile`}
             onError={() => setResolvedImageUrl('')}
           />
         ) : (
-          <ProfileCardFallback aria-hidden='true'>{getInitials(name)}</ProfileCardFallback>
+          <ProfileCardFallback aria-hidden='true'>{getInitials(profileValues.name)}</ProfileCardFallback>
         )}
         <ProfileCardImageCaption>
           <Text variant='h2' style={{ color: 'inherit' }}>
-            {displayName}
+            {profileValues.name}
           </Text>
-          {displayTitle && <ProfileCardHandle>{displayTitle}</ProfileCardHandle>}
+          {profileValues.title && <ProfileCardHandle>{profileValues.title}</ProfileCardHandle>}
         </ProfileCardImageCaption>
       </ProfileCardImageFrame>
-      {showUserInfo && (
+      {showMetadata && (
         <ProfileCardBody>
           <ProfileCardIdentity>
-            {displayHandle ? <ProfileCardHandle>@{displayHandle}</ProfileCardHandle> : <span />}
-            {displayStatus && <ProfileCardStatus>{displayStatus}</ProfileCardStatus>}
+            {profileValues.handle ? <ProfileCardHandle>@{profileValues.handle}</ProfileCardHandle> : <span />}
+            {profileValues.status && <ProfileCardStatus>{profileValues.status}</ProfileCardStatus>}
           </ProfileCardIdentity>
         </ProfileCardBody>
       )}

@@ -1,0 +1,113 @@
+{
+    "name": "Pega_Extensions_SplitFlapTextField",
+    "label": "Split Flap Text Field",
+    "description": "A text field with an animated split-flap preview.",
+    "organization": "Pega",
+    "version": "5.0.4",
+    "library": "Extensions",
+    "allowedApplications": [],
+    "componentKey": "Pega_Extensions_SplitFlapTextField",
+    "type": "Field",
+    "subtype": "Text",
+    "properties": [
+        {
+            "name": "label",
+            "label": "Label",
+            "format": "TEXT",
+            "required": true,
+            "defaultValue": "Display text"
+        },
+        {
+            "name": "placeholder",
+            "label": "Placeholder",
+            "format": "TEXT",
+            "defaultValue": "Enter text"
+        },
+        {
+            "name": "fontSize",
+            "label": "Preview font size",
+            "format": "NUMBER",
+            "defaultValue": 52
+        },
+        {
+            "name": "tileColor",
+            "label": "Tile color",
+            "format": "TEXT",
+            "defaultValue": "#111827"
+        },
+        {
+            "name": "textColor",
+            "label": "Text color",
+            "format": "TEXT",
+            "defaultValue": "#f8fafc"
+        },
+        {
+            "name": "gap",
+            "label": "Tile gap",
+            "format": "NUMBER",
+            "defaultValue": 6
+        },
+        {
+            "name": "tileRadius",
+            "label": "Tile radius",
+            "format": "NUMBER",
+            "defaultValue": 8
+        },
+        {
+            "name": "helperText",
+            "label": "Helper text",
+            "format": "TEXT"
+        },
+        {
+            "name": "readOnly",
+            "label": "Read only",
+            "format": "READONLY"
+        },
+        {
+            "label": "Conditions",
+            "format": "GROUP",
+            "properties": [
+                {
+                    "name": "required",
+                    "label": "Required",
+                    "format": "REQUIRED"
+                },
+                {
+                    "name": "disabled",
+                    "label": "Disabled",
+                    "format": "DISABLED"
+                },
+                {
+                    "name": "visibility",
+                    "label": "Visibility",
+                    "format": "VISIBILITY"
+                }
+            ]
+        },
+        {
+            "format": "LABEL",
+            "label": "About",
+            "name": "PegaAboutLabel",
+            "variant": "h3"
+        },
+        {
+            "format": "LABEL",
+            "label": "Pega_Extensions 5.0.4, Tue Dec 08 2026, 26.1.1-105720",
+            "name": "PegaAboutData",
+            "variant": "primary"
+        }
+    ],
+    "defaultConfig": {
+        "label": "@L $this.label",
+        "detailFVLItem": true,
+        "placeholder": "Enter text",
+        "fontSize": 52,
+        "tileColor": "#111827",
+        "textColor": "#f8fafc",
+        "gap": 6,
+        "tileRadius": 8
+    },
+    "buildDate": "2026-12-08T04:59:17.585Z",
+    "infinityVersion": "26.1.1-105720",
+    "packageCosmosVersion": "9.23.4"
+}

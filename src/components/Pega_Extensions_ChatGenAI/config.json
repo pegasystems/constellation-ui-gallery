@@ -41,7 +41,7 @@
         },
         {
             "format": "LABEL",
-            "label": "Pega_Extensions 5.0.4, Sat Sep 19 2026, 26.1.1-105720",
+            "label": "Pega_Extensions 5.0.4, Tue Dec 08 2026, 26.1.1-105720",
             "name": "PegaAboutData",
             "variant": "primary"
         }
@@ -52,7 +52,7 @@
         "maxHeight": "auto",
         "sendAllUserContext": "true"
     },
-    "buildDate": "2026-09-19T08:05:18.145Z",
+    "buildDate": "2026-12-08T04:59:08.136Z",
     "infinityVersion": "26.1.1-105720",
     "packageCosmosVersion": "9.23.4"
 }

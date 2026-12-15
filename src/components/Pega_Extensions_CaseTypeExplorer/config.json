@@ -1,0 +1,72 @@
+{
+    "name": "Pega_Extensions_CaseTypeExplorer",
+    "componentKey": "Pega_Extensions_CaseTypeExplorer",
+    "label": "Case Type Explorer",
+    "description": "Architecture map of a case type: application version, lifecycle stages and rules grouped into layers, with rule versions.",
+    "organization": "Pega",
+    "library": "Extensions",
+    "version": "5.0.4",
+    "type": "Widget",
+    "subtype": [
+        "PAGE",
+        "CASE"
+    ],
+    "allowedApplications": [],
+    "properties": [
+        {
+            "name": "heading",
+            "label": "Heading",
+            "format": "TEXT",
+            "defaultValue": "Case Type Explorer"
+        },
+        {
+            "name": "rulePage",
+            "label": "Rule inventory data page",
+            "format": "TEXT",
+            "defaultValue": "D_CaseTypeExplorer"
+        },
+        {
+            "name": "initialClass",
+            "label": "Class to show when not on a case",
+            "format": "TEXT"
+        },
+        {
+            "name": "height",
+            "label": "Diagram height (auto or a CSS height)",
+            "format": "TEXT",
+            "defaultValue": "auto"
+        },
+        {
+            "name": "openRuleUrl",
+            "label": "Open link for a rule ({app}, {key}, {name}, {type}, {class}; 'none' hides Open)",
+            "format": "TEXT",
+            "defaultValue": "{app}/!CaseTypeExplorer?portal=Developer"
+        },
+        {
+            "name": "summaryPage",
+            "label": "AI summary data page (optional; parameter RuleKey, returns Summary)",
+            "format": "TEXT"
+        },
+        {
+            "format": "LABEL",
+            "label": "About",
+            "name": "PegaAboutLabel",
+            "variant": "h3"
+        },
+        {
+            "format": "LABEL",
+            "label": "Pega_Extensions 5.0.4, Tue Dec 08 2026, 26.1.1-105720",
+            "name": "PegaAboutData",
+            "variant": "primary"
+        }
+    ],
+    "defaultConfig": {
+        "heading": "Case Type Explorer",
+        "rulePage": "D_CaseTypeExplorer",
+        "height": "auto",
+        "openRuleUrl": "{app}/!CaseTypeExplorer?portal=Developer"
+    },
+    "buildDate": "2026-12-08T04:59:07.865Z",
+    "infinityVersion": "26.1.1-105720",
+    "packageCosmosVersion": "9.23.4"
+}

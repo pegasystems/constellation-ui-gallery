@@ -1,0 +1,19 @@
+import { Meta, Primary, Controls } from '@storybook/addon-docs/blocks';
+import * as DemoStories from './demo.stories';
+
+<Meta of={DemoStories} />
+
+# Requirement Checklist
+
+The Requirement Checklist helps case workers collect required information before moving a case forward. Configure one requirement per line and optionally bind **Completed items property** to a text property on the case.
+
+Completion is stored as a comma-separated list of stable item IDs. For example:
+
+```text
+0-collect-customer-identity,2-collect-required-documents
+```
+
+This allows the checklist to retain progress across refreshes and stages without requiring an attachment or array property. The animated check interaction respects reduced-motion preferences and supports keyboard and screen-reader semantics.
+
+<Primary />
+<Controls />

@@ -1,0 +1,57 @@
+# PDF review and comments
+
+This case widget attaches a PDF, displays its pages in a scrollable left pane, and lets reviewers select words or lines. Each selection creates a highlighted passage in the right pane. Select a passage to add any number of comments.
+
+## Configure in App Studio
+
+1. Create a Paragraph (or long Text) property on the case type for the review JSON, for example PdfReviewData. Each highlight takes roughly 200–400 characters plus its comments, so allow enough length.
+2. Add PDF review and comments as a widget on the case page.
+3. Set Annotations JSON text property to the new case property. Set a dedicated PDF attachment category such as PDFReview.
+4. Choose how changes are saved (Save review changes):
+   - **Immediately to the case** (default). Every change is written to the case right away through the case's Edit details action (pyUpdateCaseDetails), the same mechanism the Kanban board and Gantt chart widgets use. Add the annotations property to the Edit details view, because Pega accepts only fields that are part of that view. Users need permission to run Edit details on the case.
+   - **When the surrounding form is submitted**. Changes are only kept in the browser until the user submits the assignment form that contains the widget. Use this only when the widget is placed in a form.
+5. Save, run a case, upload a PDF, select text, add comments, and reload the case to verify that the review was saved.
+
+## Highlights and comments inside the PDF
+
+- Every highlight is saved as a standard PDF highlight annotation, and its comments as the annotation's comment and replies. They stay interactive in this widget and are visible in other PDF tools such as Acrobat. The author of each annotation is the Pega operator ID, and its subject is the page and line.
+- A change is first saved to the case property. Shortly afterwards the widget attaches a copy of the PDF, named _file name - annotated date time.pdf_, that contains the whole review. Pega cannot replace the content of an attachment, so each update attaches a new copy and then deletes the copy it replaces. The uploaded PDF itself is never changed.
+- When the case is opened again, the annotated copy is shown and its highlights are combined with the saved review by ID, so nothing appears twice.
+- The widget runs only while someone has the case open. The annotated copy is therefore kept up to date during the review instead of being created when the case is closed. If the last update failed, the widget offers a retry, and it updates the copy the next time a user who can edit the case opens it. A closed case whose PDF is out of date shows a warning.
+- Highlights made with other PDF tools are shown read-only and are kept. Users can add comments to them.
+- Encrypted PDFs cannot be annotated; their review is saved in the case only, and the widget says so. Saving an annotated copy of a digitally signed PDF invalidates the signature in that copy, not in the original.
+
+## How the review data is protected
+
+- The PDF is a case attachment. The property stores JSON with the attachment ID, file name, page numbers, normalized highlight rectangles, selected text and comments.
+- Saved data that cannot be read (for example JSON cut off by the property length) is never overwritten. The widget shows an error and becomes read-only.
+- Changes are saved as additions that are merged into the latest stored review, so concurrent reviewers and retried saves do not overwrite each other. A failed save keeps the change on screen with a Retry option.
+- Highlights are shown only on the PDF they were made on. If that attachment was removed, the highlights and comments are listed without a document.
+- Uploading a replacement PDF asks for confirmation and moves the current highlights and comments to the `archive` list in the review JSON instead of deleting them.
+
+## Reviewing a document
+
+- Select text with the mouse, touch or keyboard (Shift + arrow keys). A **Highlight** / **Cancel** action appears next to the selection; nothing is saved until you choose Highlight. Selecting the same passage again opens its existing thread instead of creating a duplicate.
+- Click a highlight in the PDF to open its thread in the panel; click the location (for example _p. 3 · lines 12–14_) in the panel to scroll the PDF to the passage. This also works for pages that have not been rendered yet.
+- Each highlight keeps its own unsent comment draft. Ctrl+Enter adds the comment; Ctrl+Z undoes your last action in this session; Escape dismisses a selection.
+- Use the toolbar to zoom, fit the page to the width of the viewer, and move between pages.
+- Replaced PDFs and their comments are listed, read-only, under **Review history**.
+
+## Authors, locations and permissions
+
+- Every highlight and comment records the signed-in operator from `PCore.getEnvironmentInfo().getOperatorIdentifier()` and `getOperatorName()`, the creation time, the page, and the first and last line of the highlighted text. If Pega provides no operator ID, the review is read-only.
+- Line numbers are derived from the PDF.js text positions at scale 1: text items with the same baseline form a line, numbered from the top of the page. They do not depend on zoom or window size. Text in side-by-side columns at the same height counts as one line. When the text is rotated or does not lie on a detected line, the widget shows _line number unavailable_ instead of a guess.
+- Only the author can edit or delete a comment. An edit keeps the original author and creation time and records the editor and time separately. Only the creator can remove a highlight, and only while it has no comments by other reviewers.
+- Deleted comments and removed highlights stay in the JSON with a deletion stamp, so concurrent saves never bring back or lose data and the history is auditable.
+- In _case_ save mode the review is read-only when the case's available actions do not include Edit details (`pyUpdateCaseDetails`).
+- Comments saved by earlier versions (without author or location) are shown as _Unknown reviewer_ and cannot be edited.
+
+## Localization
+
+All texts are in `localizations.json` and are translated with `getPConnect().getLocalizedValue()`. Placeholders such as `{0}` are replaced with values.
+
+## Performance
+
+Only the pages near the visible area are rendered; pages that scroll away release their memory. PDF.js tries to run in a Web Worker and falls back to the main thread when the worker file cannot be loaded. The browser console reports `[PdfReview] PDF.js runs on the main thread` when the fallback is used.
+
+Only PDFs with selectable text can be highlighted. Scanned image PDFs need OCR before word selection is possible. This component does not support cross-page selections.

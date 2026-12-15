@@ -124,6 +124,10 @@ Once the authentication is completed - you can publish by running
 npm run publishAll
 ```
 
+In this checkout, `publishAll` first runs `buildAllComponents`, checks the generated library manifest, and then publishes that built library to the ruleset in `tasks.config.json`. This avoids the CLI's combined `publish` path, which rewrites every source `config.json` during publishing and can intermittently fail to open one on Windows. The build must finish successfully before the upload starts.
+
+The build prepares a `.js` copy of the PDF.js worker inside `node_modules` so Pega's library archive includes it. This copy is regenerated when you build; do not edit it by hand.
+
 If you are having issues deploying the changes, review the documentation [docs.pega.com constellation DX component CLI references][constellation-dx-cli-references]
 
 [constellation-dx-cli-references]: https://docs.pega.com/bundle/constellation-dx-components/page/constellation-dx-components/custom-components/command-line-references-constellation-dx-components.html

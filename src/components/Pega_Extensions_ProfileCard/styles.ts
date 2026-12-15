@@ -1,42 +1,58 @@
 import styled, { css } from 'styled-components';
 
-export const ProfileCardShell = styled.article<{ enableTilt: boolean }>(({ theme, enableTilt }) => css`
-  --profile-card-accent: ${theme.base.palette['brand-primary']};
-  --profile-card-surface: ${theme.base.palette['background-color']};
-  position: relative;
-  width: min(100%, 24rem);
-  min-height: 32rem;
-  overflow: hidden;
-  isolation: isolate;
-  border: 0.0625rem solid ${theme.base.palette['border-line']};
-  border-radius: 1.5rem;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--profile-card-accent) 18%, var(--profile-card-surface)), var(--profile-card-surface) 64%);
-  box-shadow: 0 1.25rem 2.5rem rgba(17, 24, 39, 0.18);
-  transform-style: preserve-3d;
-  transform: perspective(900px) rotateX(var(--profile-card-rotate-y, 0deg)) rotateY(var(--profile-card-rotate-x, 0deg));
-  transition: transform 180ms ease, box-shadow 180ms ease;
+export const ProfileCardShell = styled.article<{ $enableTilt: boolean }>(
+  ({ theme, $enableTilt }) => css`
+    --profile-card-accent: ${theme.base.palette['brand-primary']};
+    --profile-card-surface: ${theme.base.palette['background-color']};
+    position: relative;
+    width: min(100%, 24rem);
+    min-height: 32rem;
+    overflow: hidden;
+    isolation: isolate;
+    border: 0.0625rem solid ${theme.base.palette['border-line']};
+    border-radius: 1.5rem;
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--profile-card-accent) 18%, var(--profile-card-surface)),
+      var(--profile-card-surface) 64%
+    );
+    box-shadow: 0 1.25rem 2.5rem rgba(17, 24, 39, 0.18);
+    transform-style: preserve-3d;
+    transform: perspective(56.25rem) rotateX(var(--profile-card-rotate-y, 0deg))
+      rotateY(var(--profile-card-rotate-x, 0deg));
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
 
-  ${enableTilt && css`
-    &:hover {
-      box-shadow: 0 1.75rem 3.5rem rgba(17, 24, 39, 0.24);
+    ${
+      $enableTilt &&
+      css`
+        &:hover {
+          box-shadow: 0 1.75rem 3.5rem rgba(17, 24, 39, 0.24);
+        }
+      `
     }
-  `}
 
-  &::before {
-    position: absolute;
-    inset: -35%;
-    z-index: -1;
-    content: '';
-    background: radial-gradient(circle at var(--profile-card-pointer-x, 50%) var(--profile-card-pointer-y, 20%), color-mix(in srgb, var(--profile-card-accent) 36%, transparent), transparent 38%);
-    filter: blur(2rem);
-    opacity: 0.75;
-    pointer-events: none;
-  }
+    &::before {
+      position: absolute;
+      inset: -35%;
+      z-index: -1;
+      content: '';
+      background: radial-gradient(
+        circle at var(--profile-card-pointer-x, 50%) var(--profile-card-pointer-y, 20%),
+        color-mix(in srgb, var(--profile-card-accent) 36%, transparent),
+        transparent 38%
+      );
+      filter: blur(2rem);
+      opacity: 0.75;
+      pointer-events: none;
+    }
 
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-`);
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  `,
+);
 
 export const ProfileCardImageFrame = styled.div`
   position: relative;
@@ -59,7 +75,9 @@ export const ProfileCardImage = styled.img`
   object-fit: cover;
   object-position: center;
   filter: saturate(0.88) contrast(1.04);
-  transition: transform 500ms ease, filter 500ms ease;
+  transition:
+    transform 500ms ease,
+    filter 500ms ease;
 
   ${ProfileCardShell}:hover & {
     transform: scale(1.04);
@@ -114,7 +132,7 @@ export const ProfileCardStatus = styled.span`
   flex-shrink: 0;
   padding: 0.35rem 0.6rem;
   border: 0.0625rem solid color-mix(in srgb, #238636 30%, transparent);
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   color: #176b2d;
   font-size: 0.75rem;
   font-weight: 700;

@@ -1,0 +1,67 @@
+{
+  "name": "Pega_Extensions_PdfReview",
+  "label": "PDF review and comments",
+  "description": "Upload a case PDF, highlight text, and add unlimited comments to each highlight.",
+  "organization": "Pega",
+  "version": "5.0.4",
+  "library": "Extensions",
+  "allowedApplications": [],
+  "componentKey": "Pega_Extensions_PdfReview",
+  "type": "Widget",
+  "subtype": [
+    "PAGE",
+    "CASE"
+  ],
+  "properties": [
+    {
+      "name": "title",
+      "label": "Widget title",
+      "format": "TEXT",
+      "defaultValue": "PDF review"
+    },
+    {
+      "name": "annotationsProperty",
+      "label": "Annotations JSON text property",
+      "format": "PROPERTY"
+    },
+    {
+      "name": "attachmentCategory",
+      "label": "PDF attachment category",
+      "format": "TEXT",
+      "defaultValue": "PDFReview"
+    },
+    {
+      "name": "disableEditing",
+      "label": "Disable review editing",
+      "format": "BOOLEAN",
+      "defaultValue": false
+    },
+    {
+      "name": "saveMode",
+      "label": "Save review changes",
+      "format": "SELECT",
+      "defaultValue": "case",
+      "source": [
+        {
+          "key": "case",
+          "value": "Immediately to the case (Edit details action)"
+        },
+        {
+          "key": "form",
+          "value": "When the surrounding form is submitted"
+        }
+      ]
+    },
+    {
+      "name": "visibility",
+      "label": "Visibility",
+      "format": "VISIBILITY"
+    }
+  ],
+  "defaultConfig": {
+    "title": "PDF review",
+    "attachmentCategory": "PDFReview",
+    "disableEditing": false,
+    "saveMode": "case"
+  }
+}
