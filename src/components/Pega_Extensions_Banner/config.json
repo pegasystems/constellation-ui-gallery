@@ -1,83 +1,83 @@
 {
-    "name": "Pega_Extensions_Banner",
-    "label": "Banner",
-    "description": "Display a banner with messages about the case",
-    "organization": "Pega",
-    "version": "5.0.6",
-    "library": "Extensions",
-    "allowedApplications": [],
-    "componentKey": "Pega_Extensions_Banner",
-    "type": "Widget",
-    "subtype": [
-        "PAGE",
-        "CASE"
-    ],
-    "properties": [
+  "name": "Pega_Extensions_Banner",
+  "label": "Banner",
+  "description": "Display a banner with messages about the case",
+  "organization": "Pega",
+  "version": "5.0.7",
+  "library": "Extensions",
+  "allowedApplications": [],
+  "componentKey": "Pega_Extensions_Banner",
+  "type": "Widget",
+  "subtype": [
+    "PAGE",
+    "CASE"
+  ],
+  "properties": [
+    {
+      "name": "variant",
+      "label": "variant",
+      "format": "SELECT",
+      "defaultValue": "success",
+      "source": [
         {
-            "name": "variant",
-            "label": "variant",
-            "format": "SELECT",
-            "defaultValue": "success",
-            "source": [
-                {
-                    "key": "success",
-                    "value": "success"
-                },
-                {
-                    "key": "info",
-                    "value": "info"
-                },
-                {
-                    "key": "warning",
-                    "value": "warning"
-                },
-                {
-                    "key": "urgent",
-                    "value": "urgent"
-                }
-            ]
+          "key": "success",
+          "value": "success"
         },
         {
-            "name": "dataPage",
-            "label": "Data Page name to get the messages",
-            "format": "TEXT"
+          "key": "info",
+          "value": "info"
         },
         {
-            "name": "dismissible",
-            "label": "Is the banner dismissible",
-            "format": "BOOLEAN",
-            "defaultValue": false
+          "key": "warning",
+          "value": "warning"
         },
         {
-            "name": "dismissAction",
-            "label": "Case Wide Action ID to dismiss the banner",
-            "format": "TEXT"
-        },
-        {
-            "label": "Conditions",
-            "format": "GROUP",
-            "properties": [
-                {
-                    "name": "visibility",
-                    "label": "Visibility",
-                    "format": "VISIBILITY"
-                }
-            ]
-        },
-        {
-            "format": "LABEL",
-            "label": "About",
-            "name": "PegaAboutLabel",
-            "variant": "h3"
-        },
-        {
-            "format": "LABEL",
-            "label": "Pega_Extensions 5.0.6, Thu Nov 12 2026, 26.1.1-105720",
-            "name": "PegaAboutData",
-            "variant": "primary"
+          "key": "urgent",
+          "value": "urgent"
         }
-    ],
-    "buildDate": "2026-11-12T21:27:17.037Z",
-    "infinityVersion": "26.1.1-105720",
-    "packageCosmosVersion": "9.25.1-11"
+      ]
+    },
+    {
+      "name": "dataPage",
+      "label": "Data Page name to get the messages",
+      "format": "TEXT"
+    },
+    {
+      "name": "dismissible",
+      "label": "Is the banner dismissible",
+      "format": "BOOLEAN",
+      "defaultValue": false
+    },
+    {
+      "name": "dismissAction",
+      "label": "Case Wide Action ID to dismiss the banner",
+      "format": "TEXT"
+    },
+    {
+      "label": "Conditions",
+      "format": "GROUP",
+      "properties": [
+        {
+          "name": "visibility",
+          "label": "Visibility",
+          "format": "VISIBILITY"
+        }
+      ]
+    },
+    {
+      "format": "LABEL",
+      "label": "About",
+      "name": "PegaAboutLabel",
+      "variant": "h3"
+    },
+    {
+      "format": "LABEL",
+      "label": "Pega_Extensions 5.0.7, Tue Dec 15 2026, 26.1.2-109986",
+      "name": "PegaAboutData",
+      "variant": "primary"
+    }
+  ],
+  "buildDate": "2026-12-15T15:55:37.839Z",
+  "infinityVersion": "26.1.2-109986",
+  "packageCosmosVersion": "9.48.2"
 }

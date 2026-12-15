@@ -1,106 +1,106 @@
 {
-    "name": "Pega_Extensions_QRCode",
-    "label": "QRCode",
-    "description": "QRCode",
-    "organization": "Pega",
-    "version": "5.0.6",
-    "library": "Extensions",
-    "allowedApplications": [],
-    "componentKey": "Pega_Extensions_QRCode",
-    "type": "Field",
-    "subtype": "Text",
-    "properties": [
+  "name": "Pega_Extensions_QRCode",
+  "label": "QRCode",
+  "description": "QRCode",
+  "organization": "Pega",
+  "version": "5.0.7",
+  "library": "Extensions",
+  "allowedApplications": [],
+  "componentKey": "Pega_Extensions_QRCode",
+  "type": "Field",
+  "subtype": "Text",
+  "properties": [
+    {
+      "name": "labelOption",
+      "label": "Label value",
+      "format": "SELECT",
+      "defaultValue": "custom",
+      "source": [
         {
-            "name": "labelOption",
-            "label": "Label value",
-            "format": "SELECT",
-            "defaultValue": "custom",
-            "source": [
-                {
-                    "key": "default",
-                    "value": "Default"
-                },
-                {
-                    "key": "custom",
-                    "value": "Custom"
-                }
-            ]
+          "key": "default",
+          "value": "Default"
         },
         {
-            "name": "label",
-            "label": "Custom label value",
-            "format": "VALUEINPUT",
-            "required": true,
-            "ruleType": "Paragraph"
-        },
-        {
-            "name": "readOnly",
-            "label": "Edit mode",
-            "format": "READONLY"
-        },
-        {
-            "label": "Input settings",
-            "format": "GROUP",
-            "visibility": "(!readOnly = true)",
-            "properties": [
-                {
-                    "name": "helperText",
-                    "label": "Helper text",
-                    "format": "TEXT"
-                },
-                {
-                    "key": "inputProperty",
-                    "format": "PROPERTY",
-                    "name": "inputProperty",
-                    "required": true,
-                    "label": "Input Property"
-                }
-            ]
-        },
-        {
-            "label": "Conditions",
-            "format": "GROUP",
-            "properties": [
-                {
-                    "name": "visibility",
-                    "label": "Visibility",
-                    "format": "VISIBILITY"
-                }
-            ]
-        },
-        {
-            "label": "Advanced",
-            "format": "GROUP",
-            "collapsible": true,
-            "properties": [
-                {
-                    "name": "testId",
-                    "label": "Test ID",
-                    "format": "TEXT",
-                    "ignorePattern": "[^-_\\p{N}\\p{L}]",
-                    "includeAnnotations": false
-                }
-            ]
-        },
-        {
-            "format": "LABEL",
-            "label": "About",
-            "name": "PegaAboutLabel",
-            "variant": "h3"
-        },
-        {
-            "format": "LABEL",
-            "label": "Pega_Extensions 5.0.6, Thu Nov 12 2026, 26.1.1-105720",
-            "name": "PegaAboutData",
-            "variant": "primary"
+          "key": "custom",
+          "value": "Custom"
         }
-    ],
-    "defaultConfig": {
-        "label": "@L $this.label",
-        "isFormWidth": true,
-        "detailFVLItem": true
+      ]
     },
-    "buildDate": "2026-11-12T21:27:20.689Z",
-    "infinityVersion": "26.1.1-105720",
-    "packageCosmosVersion": "9.25.1-11"
+    {
+      "name": "label",
+      "label": "Custom label value",
+      "format": "VALUEINPUT",
+      "required": true,
+      "ruleType": "Paragraph"
+    },
+    {
+      "name": "readOnly",
+      "label": "Edit mode",
+      "format": "READONLY"
+    },
+    {
+      "label": "Input settings",
+      "format": "GROUP",
+      "visibility": "(!readOnly = true)",
+      "properties": [
+        {
+          "name": "helperText",
+          "label": "Helper text",
+          "format": "TEXT"
+        },
+        {
+          "key": "inputProperty",
+          "format": "PROPERTY",
+          "name": "inputProperty",
+          "required": true,
+          "label": "Input Property"
+        }
+      ]
+    },
+    {
+      "label": "Conditions",
+      "format": "GROUP",
+      "properties": [
+        {
+          "name": "visibility",
+          "label": "Visibility",
+          "format": "VISIBILITY"
+        }
+      ]
+    },
+    {
+      "label": "Advanced",
+      "format": "GROUP",
+      "collapsible": true,
+      "properties": [
+        {
+          "name": "testId",
+          "label": "Test ID",
+          "format": "TEXT",
+          "ignorePattern": "[^-_\\p{N}\\p{L}]",
+          "includeAnnotations": false
+        }
+      ]
+    },
+    {
+      "format": "LABEL",
+      "label": "About",
+      "name": "PegaAboutLabel",
+      "variant": "h3"
+    },
+    {
+      "format": "LABEL",
+      "label": "Pega_Extensions 5.0.7, Tue Dec 15 2026, 26.1.2-109986",
+      "name": "PegaAboutData",
+      "variant": "primary"
+    }
+  ],
+  "defaultConfig": {
+    "label": "@L $this.label",
+    "isFormWidth": true,
+    "detailFVLItem": true
+  },
+  "buildDate": "2026-12-15T15:55:41.213Z",
+  "infinityVersion": "26.1.2-109986",
+  "packageCosmosVersion": "9.48.2"
 }

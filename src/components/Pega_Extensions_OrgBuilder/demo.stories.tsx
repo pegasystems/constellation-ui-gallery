@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PegaExtensionsOrgBuilder, type OrgBuilderProps } from './index';
 import type { OrgBuilderDataPageResponse } from './OrgTypes';
 
@@ -233,7 +233,6 @@ export default {
     /* Wider canvas: use full preview area; pair with globals.fullscreen below on Default */
     layout: 'fullscreen',
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

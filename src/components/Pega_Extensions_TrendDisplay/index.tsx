@@ -3,7 +3,6 @@ import {
   FormField,
   createUID,
   CurrencyDisplay,
-  NoValue,
   Icon,
   Text,
   registerIcon,
@@ -12,6 +11,7 @@ import '../shared/create-nonce';
 import TrendDisplayWrapper from './styles';
 
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import TrendGraph from './TrendGraph';
 import { useTheme } from 'styled-components';
 
@@ -124,7 +124,7 @@ export const PegaExtensionsTrendDisplay = (props: TrendDisplayProps) => {
 
   const currencyValue = formatValue(value);
   const displayValue = !value && value !== 0 ? undefined : Number(currencyValue);
-  let displayComp = <NoValue />;
+  let displayComp: ReactNode;
   if (trendData) {
     /* parse data to an array of number */
     let tmpData = trendData;

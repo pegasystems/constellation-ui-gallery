@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useMemo } from 'react';
 import { Draggable, Droppable } from '@hello-pangea/dnd';
 import styled from 'styled-components';

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PegaExtensionsTrendDisplay, type TrendDisplayProps } from './index';
 
 export default {
@@ -25,7 +25,6 @@ export default {
   },
   parameters: {
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

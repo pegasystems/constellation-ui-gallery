@@ -1,5 +1,5 @@
 import remarkGfm from 'remark-gfm';
-import type { StorybookConfig } from '@storybook/react-webpack5';
+import type { StorybookConfig } from '@storybook/react-vite';
 
 const config: StorybookConfig = {
   core: {
@@ -7,12 +7,11 @@ const config: StorybookConfig = {
 
     disableWhatsNewNotifications: true,
   },
-  framework: '@storybook/react-webpack5',
+  framework: '@storybook/react-vite',
   staticDirs: ['./static'],
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
   addons: [
     '@storybook/addon-a11y',
-    '@storybook/addon-webpack5-compiler-babel',
     {
       name: '@storybook/addon-docs',
       options: {
@@ -23,10 +22,24 @@ const config: StorybookConfig = {
         },
       },
     },
+    '@storybook/addon-vitest',
   ],
   typescript: {
     check: false,
-    reactDocgen: 'react-docgen-typescript',
+  },
+  viteFinal: async (viteConfig) => {
+    viteConfig.build ??= {};
+    // The gallery bundles heavy libraries (ArcGIS, TipTap, ReactFlow), so large chunks are expected
+    viteConfig.build.chunkSizeWarningLimit = 10000;
+    viteConfig.build.rolldownOptions = {
+      ...viteConfig.build.rolldownOptions,
+      onLog(level, log, defaultHandler) {
+        // Third-party "use client" directives and import cycles inside Storybook/ArcGIS are not actionable here
+        if (log.code === 'MODULE_LEVEL_DIRECTIVE' || log.code === 'INEFFECTIVE_CHUNK_OPTIMIZATION') return;
+        defaultHandler(level, log);
+      },
+    };
+    return viteConfig;
   },
 };
 

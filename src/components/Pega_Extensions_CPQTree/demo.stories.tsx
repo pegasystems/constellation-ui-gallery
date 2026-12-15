@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FieldValueItem } from '@pega/cosmos-react-core';
 import { Details, DetailsList } from '@pega/cosmos-react-work';
 import { PegaExtensionsCPQTree, type CPQTreeProps } from './index';
@@ -50,7 +50,6 @@ export default {
   },
   parameters: {
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

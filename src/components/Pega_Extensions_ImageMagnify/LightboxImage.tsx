@@ -17,7 +17,6 @@ const styledButton = styled.button`
 const LightboxImage = (props: PegaExtensionsImageMagnifyProps) => {
   const { value, customHeight = '100px', customWidth = 40, altText, altTextOfImage, propaltTextOfImage } = props;
   const demoButtonRef = useRef<HTMLButtonElement>(null);
-  let imageDisplayComp = null;
   const [images, setImages] = useState<Array<LightboxItem>>([]);
   const [subType, setSubType] = useState('');
 
@@ -73,7 +72,7 @@ const LightboxImage = (props: PegaExtensionsImageMagnifyProps) => {
     });
   };
 
-  imageDisplayComp = (
+  return (
     <>
       <Button ref={demoButtonRef} variant='link' compact={false} onClick={onClick} autoFocus as={styledButton}>
         <img
@@ -97,7 +96,6 @@ const LightboxImage = (props: PegaExtensionsImageMagnifyProps) => {
       )}
     </>
   );
-  return imageDisplayComp;
 };
 
 export default LightboxImage;

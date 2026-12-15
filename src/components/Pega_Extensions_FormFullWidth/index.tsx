@@ -12,13 +12,10 @@ export const PegaExtensionsFormFullWidth = (props: FormFullWidthProps) => {
   const { heading, NumCols, children } = props;
   let { gridTemplateColumns } = props;
 
-  const nCols = parseInt(NumCols, 10) || 0;
+  // Defaults to 1 column when NumCols is empty or invalid (or "0"), as in 24.1
+  const nCols = parseInt(NumCols, 10) || 1;
   if (!gridTemplateColumns) {
-    if (nCols === 0) {
-      gridTemplateColumns = 'repeat(auto-fit, minmax(40ch, 1fr))';
-    } else {
-      gridTemplateColumns = `repeat(${nCols}, minmax(0, 1fr))`;
-    }
+    gridTemplateColumns = `repeat(${nCols}, minmax(0, 1fr))`;
   }
   return (
     <FieldGroup name={heading}>

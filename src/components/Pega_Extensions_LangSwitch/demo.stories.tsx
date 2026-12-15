@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PegaExtensionsLangSwitch } from './index';
 
 type StoryArgs = ComponentProps<typeof PegaExtensionsLangSwitch> & {
@@ -40,7 +40,6 @@ const meta: Meta<StoryArgs> = {
   },
   parameters: {
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

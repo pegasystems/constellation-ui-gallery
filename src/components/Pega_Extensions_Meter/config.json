@@ -1,92 +1,92 @@
 {
-    "name": "Pega_Extensions_Meter",
-    "label": "Meter",
-    "description": "Meter",
-    "organization": "Pega",
-    "version": "5.0.6",
-    "library": "Extensions",
-    "allowedApplications": [],
-    "componentKey": "Pega_Extensions_Meter",
-    "type": "Field",
-    "subtype": "Decimal-Percentage",
-    "properties": [
+  "name": "Pega_Extensions_Meter",
+  "label": "Meter",
+  "description": "Meter",
+  "organization": "Pega",
+  "version": "5.0.7",
+  "library": "Extensions",
+  "allowedApplications": [],
+  "componentKey": "Pega_Extensions_Meter",
+  "type": "Field",
+  "subtype": "Decimal-Percentage",
+  "properties": [
+    {
+      "name": "labelOption",
+      "label": "Label value",
+      "format": "SELECT",
+      "defaultValue": "custom",
+      "source": [
         {
-            "name": "labelOption",
-            "label": "Label value",
-            "format": "SELECT",
-            "defaultValue": "custom",
-            "source": [
-                {
-                    "key": "default",
-                    "value": "Default"
-                },
-                {
-                    "key": "custom",
-                    "value": "Custom"
-                }
-            ]
+          "key": "default",
+          "value": "Default"
         },
         {
-            "name": "label",
-            "label": "Custom label value",
-            "format": "VALUEINPUT",
-            "required": true,
-            "ruleType": "Paragraph"
-        },
-        {
-            "name": "additionalInfo",
-            "label": "Additional information",
-            "format": "TEXT"
-        },
-        {
-            "name": "dataPage",
-            "label": "Data Page name used to source the data",
-            "format": "TEXT"
-        },
-        {
-            "name": "showMetaData",
-            "label": "Show the meta data on the screen",
-            "format": "BOOLEAN"
-        },
-        {
-            "name": "totalTasks",
-            "label": "Total tasks",
-            "format": "NUMBER"
-        },
-        {
-            "name": "color",
-            "label": "Color or JSON string",
-            "format": "TEXT"
-        },
-        {
-            "label": "Conditions",
-            "format": "GROUP",
-            "properties": [
-                {
-                    "name": "visibility",
-                    "label": "Visibility",
-                    "format": "VISIBILITY"
-                }
-            ]
-        },
-        {
-            "format": "LABEL",
-            "label": "About",
-            "name": "PegaAboutLabel",
-            "variant": "h3"
-        },
-        {
-            "format": "LABEL",
-            "label": "Pega_Extensions 5.0.6, Thu Nov 12 2026, 26.1.1-105720",
-            "name": "PegaAboutData",
-            "variant": "primary"
+          "key": "custom",
+          "value": "Custom"
         }
-    ],
-    "defaultConfig": {
-        "label": "@L $this.label",
-        "detailFVLItem": true
+      ]
     },
-    "buildDate": "2026-11-12T21:27:20.283Z",
-    "infinityVersion": "26.1.1-105720",
-    "packageCosmosVersion": "9.25.1-11"
+    {
+      "name": "label",
+      "label": "Custom label value",
+      "format": "VALUEINPUT",
+      "required": true,
+      "ruleType": "Paragraph"
+    },
+    {
+      "name": "additionalInfo",
+      "label": "Additional information",
+      "format": "TEXT"
+    },
+    {
+      "name": "dataPage",
+      "label": "Data Page name used to source the data",
+      "format": "TEXT"
+    },
+    {
+      "name": "showMetaData",
+      "label": "Show the meta data on the screen",
+      "format": "BOOLEAN"
+    },
+    {
+      "name": "totalTasks",
+      "label": "Total tasks",
+      "format": "NUMBER"
+    },
+    {
+      "name": "color",
+      "label": "Color or JSON string",
+      "format": "TEXT"
+    },
+    {
+      "label": "Conditions",
+      "format": "GROUP",
+      "properties": [
+        {
+          "name": "visibility",
+          "label": "Visibility",
+          "format": "VISIBILITY"
+        }
+      ]
+    },
+    {
+      "format": "LABEL",
+      "label": "About",
+      "name": "PegaAboutLabel",
+      "variant": "h3"
+    },
+    {
+      "format": "LABEL",
+      "label": "Pega_Extensions 5.0.7, Tue Dec 15 2026, 26.1.2-109986",
+      "name": "PegaAboutData",
+      "variant": "primary"
+    }
+  ],
+  "defaultConfig": {
+    "label": "@L $this.label",
+    "detailFVLItem": true
+  },
+  "buildDate": "2026-12-15T15:55:40.862Z",
+  "infinityVersion": "26.1.2-109986",
+  "packageCosmosVersion": "9.48.2"
 }

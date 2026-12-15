@@ -1,4 +1,4 @@
-import type { StoryObj } from '@storybook/react-webpack5';
+import type { StoryObj } from '@storybook/react-vite';
 import { PegaExtensionsDynamicHierarchicalForm, type DynamicHierarchicalFormProps } from './index';
 import { Checkbox, CheckboxGroup, Grid, Input, RadioButton, RadioButtonGroup, TextArea } from '@pega/cosmos-react-core';
 
@@ -34,7 +34,6 @@ export default {
   },
   parameters: {
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

@@ -1,85 +1,125 @@
-import { type ReactNode } from 'react';
-import { withConfiguration, useTheme } from '@pega/cosmos-react-core';
-import { Bracket, Seed, SeedItem, SeedTeam } from 'react-brackets';
-import type { IRoundProps } from 'react-brackets';
+import { withConfiguration } from '@pega/cosmos-react-core';
+import { Bracket, fromRounds, type Match, type RoundInput } from 'react-brackets';
+import '@react-brackets/theme/theme.css';
+import styled from 'styled-components';
 import '../shared/create-nonce';
+
+const BracketArea = styled.div`
+  [data-scope='bracket'][data-part='root'] {
+    --rb-match-width: 10.625rem;
+    --rb-column-gap: 2.5rem;
+    --rb-match-gap: 2rem;
+  }
+
+  [data-scope='bracket'][data-part='round-title'] {
+    color: var(--rb-text);
+    font-size: 0.875rem;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  [data-scope='bracket'][data-part='cell'] {
+    padding-block: 0.75rem;
+  }
+
+  [data-scope='bracket'][data-part='match'] {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .tournament-match-card {
+    width: 100%;
+    overflow: hidden;
+    border: 0.0625rem solid #b8c0cc;
+    border-radius: 0.25rem;
+    background: #ffffff;
+    box-shadow: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.2);
+  }
+
+  [data-scope='bracket'][data-part='participant'] {
+    padding: 0.25rem 0.5rem;
+    color: #000000;
+  }
+
+  .tournament-match-card [data-winner] {
+    background: green;
+    color: #ffffff;
+  }
+
+  [data-scope='bracket'][data-part='participant']:first-of-type {
+    border-bottom: 0.0625rem solid #e0e0e0;
+  }
+
+  .tournament-match-id {
+    margin-top: 0.125rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    text-align: center;
+  }
+`;
+
+type TournamentTeam = {
+  id?: string;
+  name: string;
+};
+
+type TournamentRound = {
+  title: string;
+  seeds: {
+    id?: string;
+    date?: string;
+    winner?: string;
+    teams: [TournamentTeam, TournamentTeam];
+  }[];
+};
+
+type TournamentData = {
+  bracket: TournamentRound[];
+};
 
 export type PegaExtensionsTournamentProps = {
   JsonField: string;
   getPConnect: () => typeof PConnect;
 };
 
-const CustomSeed = ({ seed }: { seed: any }) => {
-  const team1 = seed.teams[0];
-  const team2 = seed.teams[1];
-  const winner = seed.winner;
+const CustomMatch = ({ match }: { match: Match }) => {
   return (
-    <Seed>
-      <SeedItem>
-        <SeedTeam
-          style={{
-            backgroundColor: team1.name === winner ? 'green' : '#FAFAFA',
-            borderBottom: '1px solid #e0e0e0',
-            color: team1.name === winner ? undefined : 'black',
-          }}
-        >
-          {team1.name}
-        </SeedTeam>
-      </SeedItem>
-      <SeedItem>
-        <SeedTeam
-          style={{
-            backgroundColor: team2.name === winner ? 'green' : '#FAFAFA',
-            color: team2.name === winner ? undefined : 'black',
-          }}
-        >
-          {team2.name}
-        </SeedTeam>
-      </SeedItem>
-      <div>Match ID: {seed.id}</div>
-    </Seed>
+    <Bracket.Match>
+      <div className='tournament-match-card'>
+        <Bracket.Participant slot={0}>{({ participant }) => participant?.name ?? 'TBD'}</Bracket.Participant>
+        <Bracket.Participant slot={1}>{({ participant }) => participant?.name ?? 'TBD'}</Bracket.Participant>
+      </div>
+      <div className='tournament-match-id'>Match ID: {match.id}</div>
+    </Bracket.Match>
   );
 };
 
-const RoundTitle = ({ title }: { title: ReactNode }) => {
-  const theme = useTheme();
-
-  return (
-    <div
-      style={{
-        color: theme.base.palette['foreground-color'],
-        fontWeight: 400,
-        textAlign: 'center',
-      }}
-    >
-      {title}
-    </div>
-  );
-};
-
-export const PegaExtensionsTournament = (props: any) => {
+export const PegaExtensionsTournament = (props: PegaExtensionsTournamentProps) => {
   const { JsonField } = props;
+  const json = JsonField ? (JSON.parse(JsonField) as TournamentData[]) : [];
+  const legacyRounds = Array.isArray(json) && Array.isArray(json[0]?.bracket) ? json[0].bracket : [];
+  const rounds: RoundInput[] = legacyRounds.map((round) => ({
+    name: round.title,
+    matches: round.seeds.map((seed) => ({
+      id: seed.id,
+      scheduledAt: seed.date,
+      participants: [
+        { id: seed.teams[0].id ?? seed.teams[0].name, name: seed.teams[0].name },
+        { id: seed.teams[1].id ?? seed.teams[1].name, name: seed.teams[1].name },
+      ],
+      winner: seed.winner === seed.teams[0].name ? 0 : seed.winner === seed.teams[1].name ? 1 : undefined,
+    })),
+  }));
 
-  const JsonMappings = JsonField;
-
-  let parsedRounds: IRoundProps[] = [];
-  try {
-    if (JsonMappings) {
-      const json = JSON.parse(JsonMappings);
-      if (Array.isArray(json) && Array.isArray(json[0].bracket)) {
-        parsedRounds = json[0].bracket as IRoundProps[];
-      }
-    }
-  } catch {
-    // handle parse error if needed
-  }
+  if (rounds.length === 0) return null;
 
   return (
-    <Bracket
-      rounds={parsedRounds}
-      renderSeedComponent={CustomSeed}
-      roundTitleComponent={(title) => <RoundTitle title={title} />}
-    />
+    <BracketArea>
+      <Bracket stage={fromRounds(rounds)} renderMatch={(match) => <CustomMatch match={match} />} />
+    </BracketArea>
   );
 };
 export default withConfiguration(PegaExtensionsTournament);

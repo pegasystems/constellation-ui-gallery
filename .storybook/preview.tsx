@@ -1,6 +1,6 @@
 import { useEffect as useReactEffect } from 'react';
 import { configureActions } from 'storybook/actions';
-import { css } from 'storybook/theming';
+import { css } from 'storybook/theming/emotion';
 import { useEffect as useStorybookEffect, useMemo as useStorybookMemo } from 'storybook/preview-api';
 import type { Preview, Decorator } from '@storybook/react';
 import {
@@ -180,11 +180,18 @@ const preview: Preview = {
     }) as Decorator,
   ],
 
+  initialGlobals: {
+    theme: 'Default',
+    backgrounds: 'Clear',
+    fullscreen: 'Off',
+    locale: 'en-US',
+    direction: 'ltr',
+  },
+
   globalTypes: {
     theme: {
       name: 'Theme',
       description: 'Change the theme of the preview',
-      defaultValue: 'Default',
       toolbar: {
         icon: 'paintbrush',
         items: Object.keys(themes),
@@ -193,7 +200,6 @@ const preview: Preview = {
     backgrounds: {
       name: 'Backgrounds',
       description: 'Change the background of the preview',
-      defaultValue: 'Clear',
       toolbar: {
         icon: 'photo',
         items: ['Clear', 'App Background', 'Primary Background', 'Secondary Background'],
@@ -202,7 +208,6 @@ const preview: Preview = {
     fullscreen: {
       name: 'Fullscreen',
       description: 'Use all space',
-      defaultValue: 'Off',
       toolbar: {
         icon: 'grow',
         items: ['Off', 'On'],
@@ -211,7 +216,6 @@ const preview: Preview = {
     locale: {
       name: 'Locale',
       description: 'Internationalization locale',
-      defaultValue: 'en-US',
       toolbar: {
         icon: 'globe',
         items: [
@@ -225,7 +229,6 @@ const preview: Preview = {
     direction: {
       name: 'Directionality',
       description: 'Script directionality',
-      defaultValue: 'ltr',
       toolbar: {
         items: [
           { value: 'ltr', icon: 'arrowrightalt', title: 'Left to Right' },

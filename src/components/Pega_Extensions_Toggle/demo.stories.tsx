@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PegaExtensionsToggle, type ToggleProps } from './index';
 
 export default {
@@ -30,11 +30,6 @@ export default {
       table: {
         disable: true,
       },
-    },
-  },
-  parameters: {
-    a11y: {
-      context: '#storybook-root',
     },
   },
   component: PegaExtensionsToggle,

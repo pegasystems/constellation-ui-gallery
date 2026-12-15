@@ -1,4 +1,4 @@
-import type { StoryObj } from '@storybook/react-webpack5';
+import type { StoryObj } from '@storybook/react-vite';
 import { PegaExtensionsCalendar } from './index';
 
 export default {
@@ -33,7 +33,6 @@ export default {
   parameters: {
     layout: 'fullscreen',
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

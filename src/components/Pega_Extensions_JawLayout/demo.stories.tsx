@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { PegaExtensionsJawLayout } from './index';
 import localizations from './localizations.json';
@@ -15,7 +15,6 @@ const meta: Meta<typeof PegaExtensionsJawLayout> = {
   },
   parameters: {
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

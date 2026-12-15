@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PegaExtensionsScheduler, type PegaExtensionsSchedulerProps } from './index';
 
 // Define extended props for the story
@@ -36,7 +36,6 @@ export default {
   },
   parameters: {
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

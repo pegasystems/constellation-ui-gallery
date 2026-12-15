@@ -1,89 +1,89 @@
 {
-    "name": "Pega_Extensions_CompareTableLayout",
-    "label": "Comparison Table Layout",
-    "description": "Comparison Table Layout",
-    "organization": "Pega",
-    "version": "5.0.6",
-    "library": "Extensions",
-    "allowedApplications": [],
-    "componentKey": "Pega_Extensions_CompareTableLayout",
-    "type": "Template",
-    "subtype": "DETAILS",
-    "icon": "CompareTableLayout.svg",
-    "properties": [
+  "name": "Pega_Extensions_CompareTableLayout",
+  "label": "Comparison Table Layout",
+  "description": "Comparison Table Layout",
+  "organization": "Pega",
+  "version": "5.0.7",
+  "library": "Extensions",
+  "allowedApplications": [],
+  "componentKey": "Pega_Extensions_CompareTableLayout",
+  "type": "Template",
+  "subtype": "DETAILS",
+  "icon": "CompareTableLayout.svg",
+  "properties": [
+    {
+      "name": "heading",
+      "label": "Label",
+      "format": "TEXT"
+    },
+    {
+      "name": "displayFormat",
+      "label": "Display format",
+      "format": "SELECT",
+      "source": [
         {
-            "name": "heading",
-            "label": "Label",
-            "format": "TEXT"
+          "key": "spreadsheet",
+          "value": "Simple table"
         },
         {
-            "name": "displayFormat",
-            "label": "Display format",
-            "format": "SELECT",
-            "source": [
-                {
-                    "key": "spreadsheet",
-                    "value": "Simple table"
-                },
-                {
-                    "key": "financialreport",
-                    "value": "Financial report"
-                },
-                {
-                    "key": "radio-button-card",
-                    "value": "Radio button cards"
-                }
-            ]
+          "key": "financialreport",
+          "value": "Financial report"
         },
         {
-            "name": "currencyFormat",
-            "label": "Currency format",
-            "format": "SELECT",
-            "source": [
-                {
-                    "key": "standard",
-                    "value": "standard"
-                },
-                {
-                    "key": "compact",
-                    "value": "compact"
-                },
-                {
-                    "key": "parentheses",
-                    "value": "parentheses"
-                }
-            ]
-        },
-        {
-            "key": "selectionProperty",
-            "format": "PROPERTY",
-            "name": "selectionProperty",
-            "label": "Selection Property"
-        },
-        {
-            "name": "A",
-            "label": "Region A",
-            "format": "CONTENTPICKER",
-            "addTypeList": [
-                "Fields",
-                "Views"
-            ],
-            "allowCreatingGroup": true
-        },
-        {
-            "format": "LABEL",
-            "label": "About",
-            "name": "PegaAboutLabel",
-            "variant": "h3"
-        },
-        {
-            "format": "LABEL",
-            "label": "Pega_Extensions 5.0.6, Thu Nov 12 2026, 26.1.1-105720",
-            "name": "PegaAboutData",
-            "variant": "primary"
+          "key": "radio-button-card",
+          "value": "Radio button cards"
         }
-    ],
-    "buildDate": "2026-11-12T21:27:18.219Z",
-    "infinityVersion": "26.1.1-105720",
-    "packageCosmosVersion": "9.25.1-11"
+      ]
+    },
+    {
+      "name": "currencyFormat",
+      "label": "Currency format",
+      "format": "SELECT",
+      "source": [
+        {
+          "key": "standard",
+          "value": "standard"
+        },
+        {
+          "key": "compact",
+          "value": "compact"
+        },
+        {
+          "key": "parentheses",
+          "value": "parentheses"
+        }
+      ]
+    },
+    {
+      "key": "selectionProperty",
+      "format": "PROPERTY",
+      "name": "selectionProperty",
+      "label": "Selection Property"
+    },
+    {
+      "name": "A",
+      "label": "Region A",
+      "format": "CONTENTPICKER",
+      "addTypeList": [
+        "Fields",
+        "Views"
+      ],
+      "allowCreatingGroup": true
+    },
+    {
+      "format": "LABEL",
+      "label": "About",
+      "name": "PegaAboutLabel",
+      "variant": "h3"
+    },
+    {
+      "format": "LABEL",
+      "label": "Pega_Extensions 5.0.7, Tue Dec 15 2026, 26.1.2-109986",
+      "name": "PegaAboutData",
+      "variant": "primary"
+    }
+  ],
+  "buildDate": "2026-12-15T15:55:38.875Z",
+  "infinityVersion": "26.1.2-109986",
+  "packageCosmosVersion": "9.48.2"
 }

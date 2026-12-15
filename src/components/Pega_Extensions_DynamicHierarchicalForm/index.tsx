@@ -55,11 +55,12 @@ export const PegaExtensionsDynamicHierarchicalForm = (props: DynamicHierarchical
   } = props;
   const [tabs, setTabs] = useState<Array<any>>([]);
   const productsRef = useRef<Array<any>>([]);
+  const [hasProducts, setHasProducts] = useState(false);
   const [panelShown, setPanelShown] = useState<string>('');
   const [hasSelectedProduct, setHasSelectedProduct] = useState<boolean>(false);
   const productRef = useRef('');
-  const productLabelRef = useRef('');
-  const productSelectionRequiredRef = useRef(false);
+  const [productLabel, setProductLabel] = useState('');
+  const [productSelectionRequired, setProductSelectionRequired] = useState(false);
   const [validateMessage, setValidateMessage] = useState<string>('');
   const [status, setStatus] = useState<ComboBoxProps['status']>(undefined);
   const [items, setItems] = useState<Array<any>>([]);
@@ -195,13 +196,14 @@ export const PegaExtensionsDynamicHierarchicalForm = (props: DynamicHierarchical
     const context = getPConnect().getContextName();
     const content: any = PCore.getStore().getState().data?.[context]?.caseInfo?.content;
     productRef.current = SelectedProducts[0].authorContext.substring(1);
-    productSelectionRequiredRef.current = false;
+    setProductLabel('');
+    setProductSelectionRequired(false);
     if (SelectedProducts[0]?.inheritedProps?.length > 0) {
       for (const val of SelectedProducts[0].inheritedProps) {
         if (val.prop === 'label') {
-          productLabelRef.current = val.value;
+          setProductLabel(val.value);
         } else if (val.prop === 'required') {
-          productSelectionRequiredRef.current = true;
+          setProductSelectionRequired(true);
         }
       }
     }
@@ -211,12 +213,7 @@ export const PegaExtensionsDynamicHierarchicalForm = (props: DynamicHierarchical
       const classID = Products[i][getMappedKey('RuleClass')];
       const id = Products[i][getMappedKey('pyGUID')];
       tmpItems.push({ id, primary: pyLabel, selected: Products[i][getMappedKey('IsSelected')] });
-      let fieldId = 0;
-      for (fieldId = 0; fieldId < tmpFields.length; fieldId += 1) {
-        if (classID === tmpFields[fieldId].ruleClass) {
-          break;
-        }
-      }
+      const fieldId = tmpFields.findIndex((field: any) => classID === field.ruleClass);
       if (fieldId < tmpFields.length) {
         /* Match was made */
         const metadata = PCore.getViewResources().fetchViewResources(
@@ -246,6 +243,7 @@ export const PegaExtensionsDynamicHierarchicalForm = (props: DynamicHierarchical
     setItems(tmpItems);
     setTabs(tmpTabs);
     productsRef.current = Products;
+    setHasProducts(Products.length > 0);
     let tmpHasSelectedProduct = -1;
     for (const [i, product] of Products.entries()) {
       if (product[getMappedKey('IsSelected')]) {
@@ -259,7 +257,7 @@ export const PegaExtensionsDynamicHierarchicalForm = (props: DynamicHierarchical
     }
   }, [getPConnect]);
 
-  if (productsRef.current.length === 0) {
+  if (!hasProducts) {
     return (
       <Flex container={{ pad: 2 }} height={10}>
         <Flex item={{ grow: 1, alignSelf: 'auto' }}>
@@ -283,8 +281,8 @@ export const PegaExtensionsDynamicHierarchicalForm = (props: DynamicHierarchical
         {enableItemSelection ? (
           <ComboBox
             mode='multi-select'
-            label={productLabelRef.current}
-            required={productSelectionRequiredRef.current}
+            label={productLabel}
+            required={productSelectionRequired}
             selected={{
               items: selected,
               onRemove: toggleItem,
@@ -295,7 +293,7 @@ export const PegaExtensionsDynamicHierarchicalForm = (props: DynamicHierarchical
               setFilterValue(e.target.value);
             }}
             onBlur={(val: any) => {
-              if (val.length === 0 && productSelectionRequiredRef?.current) {
+              if (val.length === 0 && productSelectionRequired) {
                 setValidateMessage('Cannot be blank');
               } else {
                 setValidateMessage('');

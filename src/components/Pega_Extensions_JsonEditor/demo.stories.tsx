@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { configProps, stateProps } from './mock';
 import { PegaExtensionsJsonEditor, type PegaExtensionsJsonEditorProps } from './index';

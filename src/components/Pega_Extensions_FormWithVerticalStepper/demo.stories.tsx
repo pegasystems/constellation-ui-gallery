@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { StoryObj } from '@storybook/react-webpack5';
+import type { StoryObj } from '@storybook/react-vite';
 import Input from '@pega/cosmos-react-core/lib/components/Input/Input';
 import { PegaExtensionsFormWithVerticalStepper } from './index';
 import type { PegaExtensionsFormWithVerticalStepperProps } from './types';

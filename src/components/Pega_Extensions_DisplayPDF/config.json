@@ -1,84 +1,84 @@
 {
-    "name": "Pega_Extensions_DisplayPDF",
-    "label": "Display PDF",
-    "description": "Display PDF in read-only mode",
-    "organization": "Pega",
-    "version": "5.0.6",
-    "library": "Extensions",
-    "allowedApplications": [],
-    "componentKey": "Pega_Extensions_DisplayPDF",
-    "type": "Field",
-    "subtype": "Text",
-    "properties": [
+  "name": "Pega_Extensions_DisplayPDF",
+  "label": "Display PDF",
+  "description": "Display PDF in read-only mode",
+  "organization": "Pega",
+  "version": "5.0.7",
+  "library": "Extensions",
+  "allowedApplications": [],
+  "componentKey": "Pega_Extensions_DisplayPDF",
+  "type": "Field",
+  "subtype": "Text",
+  "properties": [
+    {
+      "name": "labelOption",
+      "label": "Label value",
+      "format": "SELECT",
+      "defaultValue": "custom",
+      "source": [
         {
-            "name": "labelOption",
-            "label": "Label value",
-            "format": "SELECT",
-            "defaultValue": "custom",
-            "source": [
-                {
-                    "key": "default",
-                    "value": "Default"
-                },
-                {
-                    "key": "custom",
-                    "value": "Custom"
-                }
-            ]
+          "key": "default",
+          "value": "Default"
         },
         {
-            "name": "label",
-            "label": "Custom label value",
-            "format": "VALUEINPUT",
-            "required": true,
-            "ruleType": "Paragraph"
-        },
-        {
-            "name": "width",
-            "label": "width of the pdf in px or %",
-            "format": "TEXT"
-        },
-        {
-            "name": "height",
-            "label": "Height of the pdf in px",
-            "format": "NUMBER"
-        },
-        {
-            "name": "showToolbar",
-            "label": "Display PDF toolbar",
-            "format": "BOOLEAN",
-            "defaultValue": true
-        },
-        {
-            "name": "dataPage",
-            "label": "Data Page name",
-            "format": "TEXT"
-        },
-        {
-            "name": "visibility",
-            "label": "Visibility",
-            "format": "VISIBILITY"
-        },
-        {
-            "format": "LABEL",
-            "label": "About",
-            "name": "PegaAboutLabel",
-            "variant": "h3"
-        },
-        {
-            "format": "LABEL",
-            "label": "Pega_Extensions 5.0.6, Thu Nov 12 2026, 26.1.1-105720",
-            "name": "PegaAboutData",
-            "variant": "primary"
+          "key": "custom",
+          "value": "Custom"
         }
-    ],
-    "defaultConfig": {
-        "label": "@L $this.label",
-        "isContainerWidth": true,
-        "height": 400,
-        "width": "100%"
+      ]
     },
-    "buildDate": "2026-11-12T21:27:18.598Z",
-    "infinityVersion": "26.1.1-105720",
-    "packageCosmosVersion": "9.25.1-11"
+    {
+      "name": "label",
+      "label": "Custom label value",
+      "format": "VALUEINPUT",
+      "required": true,
+      "ruleType": "Paragraph"
+    },
+    {
+      "name": "width",
+      "label": "width of the pdf in px or %",
+      "format": "TEXT"
+    },
+    {
+      "name": "height",
+      "label": "Height of the pdf in px",
+      "format": "NUMBER"
+    },
+    {
+      "name": "showToolbar",
+      "label": "Display PDF toolbar",
+      "format": "BOOLEAN",
+      "defaultValue": true
+    },
+    {
+      "name": "dataPage",
+      "label": "Data Page name",
+      "format": "TEXT"
+    },
+    {
+      "name": "visibility",
+      "label": "Visibility",
+      "format": "VISIBILITY"
+    },
+    {
+      "format": "LABEL",
+      "label": "About",
+      "name": "PegaAboutLabel",
+      "variant": "h3"
+    },
+    {
+      "format": "LABEL",
+      "label": "Pega_Extensions 5.0.7, Tue Dec 15 2026, 26.1.2-109986",
+      "name": "PegaAboutData",
+      "variant": "primary"
+    }
+  ],
+  "defaultConfig": {
+    "label": "@L $this.label",
+    "isContainerWidth": true,
+    "height": 400,
+    "width": "100%"
+  },
+  "buildDate": "2026-12-15T15:55:39.220Z",
+  "infinityVersion": "26.1.2-109986",
+  "packageCosmosVersion": "9.48.2"
 }

@@ -1,65 +1,65 @@
 {
-    "name": "Pega_Extensions_ExpandableTable",
-    "label": "Expandable Table",
-    "description": "Read-only expandable list as a table, accordion list, or category tabs; boolean columns act as select-all for nested checkboxes",
-    "organization": "Pega",
-    "version": "5.0.6",
-    "library": "Extensions",
-    "allowedApplications": [],
-    "componentKey": "Pega_Extensions_ExpandableTable",
-    "type": "Template",
-    "subtype": "FORM",
-    "properties": [
+  "name": "Pega_Extensions_ExpandableTable",
+  "label": "Expandable Table",
+  "description": "Read-only expandable list as a table, accordion list, or category tabs; boolean columns act as select-all for nested checkboxes",
+  "organization": "Pega",
+  "version": "5.0.7",
+  "library": "Extensions",
+  "allowedApplications": [],
+  "componentKey": "Pega_Extensions_ExpandableTable",
+  "type": "Template",
+  "subtype": "FORM",
+  "properties": [
+    {
+      "name": "A",
+      "label": "Region A (Columns)",
+      "format": "CONTENTPICKER",
+      "addTypeList": [
+        "Fields"
+      ],
+      "allowCreatingGroup": false
+    },
+    {
+      "name": "variant",
+      "label": "Variant",
+      "format": "SELECT",
+      "defaultValue": "table",
+      "required": true,
+      "source": [
         {
-            "name": "A",
-            "label": "Region A (Columns)",
-            "format": "CONTENTPICKER",
-            "addTypeList": [
-                "Fields"
-            ],
-            "allowCreatingGroup": false
+          "key": "table",
+          "value": "Table"
         },
         {
-            "name": "variant",
-            "label": "Variant",
-            "format": "SELECT",
-            "defaultValue": "table",
-            "required": true,
-            "source": [
-                {
-                    "key": "table",
-                    "value": "Table"
-                },
-                {
-                    "key": "list",
-                    "value": "List"
-                },
-                {
-                    "key": "tabs",
-                    "value": "Tabs"
-                }
-            ]
+          "key": "list",
+          "value": "List"
         },
         {
-            "name": "detailViewName",
-            "label": "Detail view name",
-            "format": "TEXT",
-            "required": false
-        },
-        {
-            "format": "LABEL",
-            "label": "About",
-            "name": "PegaAboutLabel",
-            "variant": "h3"
-        },
-        {
-            "format": "LABEL",
-            "label": "Pega_Extensions 5.0.6, Thu Nov 12 2026, 26.1.1-105720",
-            "name": "PegaAboutData",
-            "variant": "primary"
+          "key": "tabs",
+          "value": "Tabs"
         }
-    ],
-    "buildDate": "2026-11-12T21:27:18.961Z",
-    "infinityVersion": "26.1.1-105720",
-    "packageCosmosVersion": "9.25.1-11"
+      ]
+    },
+    {
+      "name": "detailViewName",
+      "label": "Detail view name",
+      "format": "TEXT",
+      "required": false
+    },
+    {
+      "format": "LABEL",
+      "label": "About",
+      "name": "PegaAboutLabel",
+      "variant": "h3"
+    },
+    {
+      "format": "LABEL",
+      "label": "Pega_Extensions 5.0.7, Tue Dec 15 2026, 26.1.2-109986",
+      "name": "PegaAboutData",
+      "variant": "primary"
+    }
+  ],
+  "buildDate": "2026-12-15T15:55:39.602Z",
+  "infinityVersion": "26.1.2-109986",
+  "packageCosmosVersion": "9.48.2"
 }

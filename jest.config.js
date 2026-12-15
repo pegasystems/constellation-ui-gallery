@@ -14,6 +14,7 @@ module.exports = {
   preset: 'ts-jest',
   verbose: true,
   moduleNameMapper: {
+    '\\.css$': '<rootDir>/src/__mocks__/styleMock.json',
     shortcuts: '<rootDir>/node_modules/shortcuts/dist/index.js',
   },
   collectCoverageFrom: ['src/components/**/*.{ts,tsx,js,jsx}', '!**/*.(test|stories).{ts,tsx,js,jsx}'],

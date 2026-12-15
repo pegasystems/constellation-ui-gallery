@@ -28,6 +28,7 @@
 | **Pega_Extensions_DisplayAttachments**      | Renders file attachments with download links.                                                |            |                                                                                 | [Docs](./src/components/Pega_Extensions_DisplayAttachments/Docs.mdx)      |        No         |
 | **Pega_Extensions_DisplayBrackets**         | Displays tournament brackets from a JSON structure.                                          |            |                                                                                 | [Docs](./src/components/Pega_Extensions_DisplayBrackets/Docs.mdx)         |    In Progress    |
 | **Pega_Extensions_DisplayPDF**              | Shows PDF documents inline.                                                                  |            |                                                                                 | [Docs](./src/components/Pega_Extensions_DisplayPDF/Docs.mdx)              |        Yes        |
+| **Pega_Extensions_DuplicateRowButton**      | Button that duplicates the current embedded-data row and appends it to the page list.        |            |                                                                                 | [Docs](./src/components/Pega_Extensions_DuplicateRowButton/Docs.mdx)      |        No         |
 | **Pega_Extensions_DynamicHierarchicalForm** | Dynamically builds a hierarchical form based on data.                                        |            |                                                                                 | [Docs](./src/components/Pega_Extensions_DynamicHierarchicalForm/Docs.mdx) |        No         |
 | **Pega_Extensions_EditableTableLayout**     | Table layout with inline editing capabilities.                                               |            |                                                                                 | [Docs](./src/components/Pega_Extensions_EditableTableLayout/Docs.mdx)     |        No         |
 | **Pega_Extensions_EventListener**           | Listens to messaging service events to display a toast or refresh the view. No rendering.    |            |                                                                                 | [Docs](./src/components/Pega_Extensions_EventListener/Docs.mdx)           |        No         |
@@ -224,7 +225,7 @@ This component renders a custom UI and synchronizes with Pega state.
 ## 7️⃣ `demo.stories.tsx` – Storybook Story
 
 ```tsx
-import type { StoryObj } from '@storybook/react-webpack5';
+import type { StoryObj } from '@storybook/react-vite';
 import { PegaExtensionsMyComponent, type PegaExtensionsMyComponentProps } from './index';
 
 export default {

@@ -5,9 +5,9 @@ import * as DemoStories from './demo.stories';
 
 # Overview
 
-This component allows to display subviews or fields over several columns and will utilize the full width of the assignment. If NumCols is empty, it will make the form responsive with each input taking a max width of 40ch.
+This component allows to display subviews or fields over several columns and will utilize the full width of the assignment. If NumCols is empty or invalid, the form is displayed on a single column (same behavior as in Pega 24.1).
 
-gridTemplateColumns can be set to override the default grid-template-columns CSS attribute on the layout - For example to do a 66%, 33% 2 column, you can enter "2fr 1fr"
+gridTemplateColumns can be set to override the default grid-template-columns CSS attribute on the layout - For example to do a 66%, 33% 2 column, you can enter "2fr 1fr", or enter "repeat(auto-fit, minmax(40ch, 1fr))" to make the form responsive with each input taking a max width of 40ch.
 
 <Primary />
 
