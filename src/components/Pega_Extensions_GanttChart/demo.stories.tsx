@@ -1,4 +1,4 @@
-import type { StoryObj } from '@storybook/react-webpack5';
+import type { StoryObj } from '@storybook/react-vite';
 import { PegaExtensionsGanttChart } from './index';
 import { DateTimeDisplay, FieldValueList, Link } from '@pega/cosmos-react-core';
 

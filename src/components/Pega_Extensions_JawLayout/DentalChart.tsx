@@ -85,20 +85,7 @@ const DentalChart = ({ statusCodes, updateToothStatus, readOnly = false, heading
 
     const cycleStatus = () => {
       if (!exists || readOnly) return;
-      let newStatus = '';
-      switch (status) {
-        case '':
-          newStatus = 'M';
-          break;
-        case 'M':
-          newStatus = 'E';
-          break;
-        case 'E':
-          newStatus = '';
-          break;
-        default:
-          newStatus = 'M';
-      }
+      const newStatus = status === '' ? 'M' : status === 'M' ? 'E' : status === 'E' ? '' : 'M';
       handleStatusChange(globalIndex, newStatus);
     };
 

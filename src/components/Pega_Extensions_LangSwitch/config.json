@@ -1,96 +1,96 @@
 {
-    "name": "Pega_Extensions_LangSwitch",
-    "label": "Language Switch",
-    "description": "Render a language and timezone switcher in a widget",
-    "organization": "Pega",
-    "version": "5.0.6",
-    "library": "Extensions",
-    "allowedApplications": [],
-    "componentKey": "Pega_Extensions_LangSwitch",
-    "type": "Widget",
-    "subtype": [
-        "PAGE",
-        "CASE"
-    ],
-    "properties": [
-        {
-            "name": "Configuration",
-            "label": "Languages configuration (JSON)",
-            "format": "TEXT"
-        },
-        {
-            "name": "changeTimezone",
-            "label": "Allow the user to select a timezone",
-            "format": "BOOLEAN",
-            "defaultValue": false
-        },
-        {
-            "name": "compactView",
-            "label": "Use compact language-only view",
-            "format": "BOOLEAN",
-            "defaultValue": false
-        },
-        {
-            "name": "heading",
-            "label": "Heading",
-            "format": "TEXT",
-            "defaultValue": "Language & Region"
-        },
-        {
-            "name": "helperText",
-            "label": "Helper text",
-            "format": "TEXT",
-            "defaultValue": "Choose the language and timezone you want to use across the experience."
-        },
-        {
-            "name": "persistChanges",
-            "label": "Persist locale changes with D_SetLocale",
-            "format": "BOOLEAN",
-            "defaultValue": false
-        },
-        {
-            "name": "showLocaleCode",
-            "label": "Show locale code",
-            "format": "BOOLEAN",
-            "defaultValue": false
-        },
-        {
-            "name": "showCurrentSummary",
-            "label": "Show current preference summary",
-            "format": "BOOLEAN",
-            "defaultValue": true
-        },
-        {
-            "name": "prioritizeBrowserTimezone",
-            "label": "Show browser timezone first",
-            "format": "BOOLEAN",
-            "defaultValue": true
-        },
-        {
-            "format": "LABEL",
-            "label": "About",
-            "name": "PegaAboutLabel",
-            "variant": "h3"
-        },
-        {
-            "format": "LABEL",
-            "label": "Pega_Extensions 5.0.6, Thu Nov 12 2026, 26.1.1-105720",
-            "name": "PegaAboutData",
-            "variant": "primary"
-        }
-    ],
-    "defaultConfig": {
-        "Configuration": "[{\"name\":\"English\",\"locale\":\"en_EN\"},{\"name\":\"French\",\"locale\":\"fr_FR\"}]",
-        "changeTimezone": false,
-        "compactView": false,
-        "heading": "Language & Region",
-        "helperText": "Choose the language and timezone you want to use across the experience.",
-        "persistChanges": false,
-        "showLocaleCode": false,
-        "showCurrentSummary": true,
-        "prioritizeBrowserTimezone": true
+  "name": "Pega_Extensions_LangSwitch",
+  "label": "Language Switch",
+  "description": "Render a language and timezone switcher in a widget",
+  "organization": "Pega",
+  "version": "5.0.7",
+  "library": "Extensions",
+  "allowedApplications": [],
+  "componentKey": "Pega_Extensions_LangSwitch",
+  "type": "Widget",
+  "subtype": [
+    "PAGE",
+    "CASE"
+  ],
+  "properties": [
+    {
+      "name": "Configuration",
+      "label": "Languages configuration (JSON)",
+      "format": "TEXT"
     },
-    "buildDate": "2026-11-12T21:27:19.919Z",
-    "infinityVersion": "26.1.1-105720",
-    "packageCosmosVersion": "9.25.1-11"
+    {
+      "name": "changeTimezone",
+      "label": "Allow the user to select a timezone",
+      "format": "BOOLEAN",
+      "defaultValue": false
+    },
+    {
+      "name": "compactView",
+      "label": "Use compact language-only view",
+      "format": "BOOLEAN",
+      "defaultValue": false
+    },
+    {
+      "name": "heading",
+      "label": "Heading",
+      "format": "TEXT",
+      "defaultValue": "Language & Region"
+    },
+    {
+      "name": "helperText",
+      "label": "Helper text",
+      "format": "TEXT",
+      "defaultValue": "Choose the language and timezone you want to use across the experience."
+    },
+    {
+      "name": "persistChanges",
+      "label": "Persist locale changes with D_SetLocale",
+      "format": "BOOLEAN",
+      "defaultValue": false
+    },
+    {
+      "name": "showLocaleCode",
+      "label": "Show locale code",
+      "format": "BOOLEAN",
+      "defaultValue": false
+    },
+    {
+      "name": "showCurrentSummary",
+      "label": "Show current preference summary",
+      "format": "BOOLEAN",
+      "defaultValue": true
+    },
+    {
+      "name": "prioritizeBrowserTimezone",
+      "label": "Show browser timezone first",
+      "format": "BOOLEAN",
+      "defaultValue": true
+    },
+    {
+      "format": "LABEL",
+      "label": "About",
+      "name": "PegaAboutLabel",
+      "variant": "h3"
+    },
+    {
+      "format": "LABEL",
+      "label": "Pega_Extensions 5.0.7, Tue Dec 15 2026, 26.1.2-109986",
+      "name": "PegaAboutData",
+      "variant": "primary"
+    }
+  ],
+  "defaultConfig": {
+    "Configuration": "[{\"name\":\"English\",\"locale\":\"en_EN\"},{\"name\":\"French\",\"locale\":\"fr_FR\"}]",
+    "changeTimezone": false,
+    "compactView": false,
+    "heading": "Language & Region",
+    "helperText": "Choose the language and timezone you want to use across the experience.",
+    "persistChanges": false,
+    "showLocaleCode": false,
+    "showCurrentSummary": true,
+    "prioritizeBrowserTimezone": true
+  },
+  "buildDate": "2026-12-15T15:55:40.509Z",
+  "infinityVersion": "26.1.2-109986",
+  "packageCosmosVersion": "9.48.2"
 }

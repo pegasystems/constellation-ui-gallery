@@ -1,4 +1,4 @@
-import type { StoryObj } from '@storybook/react-webpack5';
+import type { StoryObj } from '@storybook/react-vite';
 import { FieldValueItem, DateTimeDisplay } from '@pega/cosmos-react-core';
 import { Details, DetailsList } from '@pega/cosmos-react-work';
 import { PegaExtensionsCardGallery } from './index';
@@ -30,7 +30,6 @@ export default {
   parameters: {
     layout: 'fullscreen',
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

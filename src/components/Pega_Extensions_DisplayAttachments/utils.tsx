@@ -91,7 +91,7 @@ export const downloadFile = (
         if (!/^(http|https):\/\//.test(data)) {
           data = `//${data}`;
         }
-        window.open(content.data, '_blank');
+        window.open(data, '_blank');
       } else {
         fileDownload(content.data, attachment, content.headers);
       }

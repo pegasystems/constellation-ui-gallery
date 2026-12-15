@@ -1,4 +1,4 @@
-import type { StoryObj } from '@storybook/react-webpack5';
+import type { StoryObj } from '@storybook/react-vite';
 
 import PegaExtensionsDisplayBrackets, { type PegaExtensionsTournamentProps } from './index';
 
@@ -70,7 +70,6 @@ export default {
   },
   parameters: {
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

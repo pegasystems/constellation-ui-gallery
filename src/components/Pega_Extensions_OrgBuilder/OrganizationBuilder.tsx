@@ -1,5 +1,3 @@
-'use client';
-
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { DragDropContext, type DropResult, type DragStart } from '@hello-pangea/dnd';
 import type { OrgNode, OrgBuilderDataPageResponse } from './OrgTypes';

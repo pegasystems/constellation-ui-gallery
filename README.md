@@ -76,31 +76,21 @@ The coverage report index.html will be in the 'coverage' folder
 
 ### End to End testing
 
-End to end testing is done by loading each stories using playwright as well as running some accessibility testing on these stories. The results of accessibility is similar to the panel in storybook.
+Each story is run as a test in a real Chromium browser using the Storybook Vitest addon (Vitest browser mode with Playwright). This executes play functions and runs accessibility checks on every story, similar to the accessibility panel in Storybook. A running Storybook is not required.
 
-To execute the end to end test locally, you need to first build the storybook as static:
-
-```shell
-npm run build-storybook
-```
-
-Install Playwright (only needed once)
+Install Playwright's browser (only needed once)
 
 ```shell
-npx playwright install
+npx playwright install chromium
 ```
 
-Serve the site though an http server on port 6006
-
-```shell
-serve -port 6006 storybook-static
-```
-
-In a separate terminal, run the suite of tests
+Run the suite of tests
 
 ```shell
 npm run test-storybook
 ```
+
+Tests can also be run from the testing widget in the Storybook sidebar while `npm run start` is running.
 
 ### Compiles and minifies for production
 

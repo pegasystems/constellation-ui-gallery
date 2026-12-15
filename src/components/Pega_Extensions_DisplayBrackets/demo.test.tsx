@@ -7,5 +7,5 @@ const { Default } = composeStories(DemoStories);
 
 test('renders bracket component with default args', async () => {
   render(<Default />);
-  expect(await screen.findByText('Round of 16')).toBeVisible();
+  expect(await screen.findByRole('heading', { name: 'Round of 16' })).toBeVisible();
 });

@@ -1,91 +1,91 @@
 {
-    "name": "Pega_Extensions_CardGallery",
-    "label": "Card Gallery",
-    "description": "Card Gallery",
-    "organization": "Pega",
-    "version": "5.0.6",
-    "library": "Extensions",
-    "allowedApplications": [],
-    "componentKey": "Pega_Extensions_CardGallery",
-    "type": "Widget",
-    "subtype": [
-        "PAGE",
-        "CASE"
-    ],
-    "properties": [
-        {
-            "name": "heading",
-            "label": "Heading",
-            "format": "TEXT"
-        },
-        {
-            "name": "useInDashboard",
-            "label": "Set to true if you are using in a dashboard - use a queryable data page",
-            "format": "BOOLEAN",
-            "defaultValue": false
-        },
-        {
-            "name": "dataPage",
-            "label": "List Data Page name to get all objects",
-            "format": "TEXT",
-            "required": true
-        },
-        {
-            "name": "createClassname",
-            "label": "Create case className (empty to disable create)",
-            "format": "TEXT"
-        },
-        {
-            "name": "rendering",
-            "label": "Rendering",
-            "format": "SELECT",
-            "source": [
-                {
-                    "key": "vertical",
-                    "value": "Vertical"
-                },
-                {
-                    "key": "horizontal",
-                    "value": "Horizontal"
-                }
-            ]
-        },
-        {
-            "name": "minWidth",
-            "label": "Minimum width of each card",
-            "format": "TEXT"
-        },
-        {
-            "name": "detailsDataPage",
-            "label": "Data Page used to show the card (pyID as param)",
-            "format": "TEXT",
-            "required": true
-        },
-        {
-            "name": "detailsViewName",
-            "label": "Name of the view used to retrieve case details",
-            "format": "TEXT",
-            "required": true
-        },
-        {
-            "format": "LABEL",
-            "label": "About",
-            "name": "PegaAboutLabel",
-            "variant": "h3"
-        },
-        {
-            "format": "LABEL",
-            "label": "Pega_Extensions 5.0.6, Thu Nov 12 2026, 26.1.1-105720",
-            "name": "PegaAboutData",
-            "variant": "primary"
-        }
-    ],
-    "defaultConfig": {
-        "heading": "Card Gallery",
-        "minWidth": "400px",
-        "rendering": "horizontal"
+  "name": "Pega_Extensions_CardGallery",
+  "label": "Card Gallery",
+  "description": "Card Gallery",
+  "organization": "Pega",
+  "version": "5.0.7",
+  "library": "Extensions",
+  "allowedApplications": [],
+  "componentKey": "Pega_Extensions_CardGallery",
+  "type": "Widget",
+  "subtype": [
+    "PAGE",
+    "CASE"
+  ],
+  "properties": [
+    {
+      "name": "heading",
+      "label": "Heading",
+      "format": "TEXT"
     },
-    "buildDate": "2026-11-12T21:27:17.871Z",
-    "infinityVersion": "26.1.1-105720",
-    "packageCosmosVersion": "9.25.1-11"
+    {
+      "name": "useInDashboard",
+      "label": "Set to true if you are using in a dashboard - use a queryable data page",
+      "format": "BOOLEAN",
+      "defaultValue": false
+    },
+    {
+      "name": "dataPage",
+      "label": "List Data Page name to get all objects",
+      "format": "TEXT",
+      "required": true
+    },
+    {
+      "name": "createClassname",
+      "label": "Create case className (empty to disable create)",
+      "format": "TEXT"
+    },
+    {
+      "name": "rendering",
+      "label": "Rendering",
+      "format": "SELECT",
+      "source": [
+        {
+          "key": "vertical",
+          "value": "Vertical"
+        },
+        {
+          "key": "horizontal",
+          "value": "Horizontal"
+        }
+      ]
+    },
+    {
+      "name": "minWidth",
+      "label": "Minimum width of each card",
+      "format": "TEXT"
+    },
+    {
+      "name": "detailsDataPage",
+      "label": "Data Page used to show the card (pyID as param)",
+      "format": "TEXT",
+      "required": true
+    },
+    {
+      "name": "detailsViewName",
+      "label": "Name of the view used to retrieve case details",
+      "format": "TEXT",
+      "required": true
+    },
+    {
+      "format": "LABEL",
+      "label": "About",
+      "name": "PegaAboutLabel",
+      "variant": "h3"
+    },
+    {
+      "format": "LABEL",
+      "label": "Pega_Extensions 5.0.7, Tue Dec 15 2026, 26.1.2-109986",
+      "name": "PegaAboutData",
+      "variant": "primary"
+    }
+  ],
+  "defaultConfig": {
+    "heading": "Card Gallery",
+    "minWidth": "400px",
+    "rendering": "horizontal"
+  },
+  "buildDate": "2026-12-15T15:55:38.577Z",
+  "infinityVersion": "26.1.2-109986",
+  "packageCosmosVersion": "9.48.2"
 }

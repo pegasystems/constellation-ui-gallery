@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, Flex, Text } from '@pega/cosmos-react-core';
 import { PegaExtensionsEventListener } from './index';
 

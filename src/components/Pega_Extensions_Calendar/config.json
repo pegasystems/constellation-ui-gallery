@@ -1,108 +1,108 @@
 {
-    "name": "Pega_Extensions_Calendar",
-    "label": "Calendar",
-    "description": "Calendar",
-    "organization": "Pega",
-    "version": "5.0.6",
-    "library": "Extensions",
-    "allowedApplications": [],
-    "componentKey": "Pega_Extensions_Calendar",
-    "type": "Widget",
-    "subtype": [
-        "PAGE",
-        "CASE"
-    ],
-    "properties": [
-        {
-            "name": "heading",
-            "label": "Heading",
-            "format": "TEXT"
-        },
-        {
-            "name": "dataPage",
-            "label": "Data Page name",
-            "format": "TEXT"
-        },
-        {
-            "name": "createClassname",
-            "label": "Create case className",
-            "format": "TEXT"
-        },
-        {
-            "label": "Date Fields Configuration",
-            "format": "GROUP",
-            "properties": [
-                {
-                    "name": "dateProperty",
-                    "label": "Date Property",
-                    "format": "TEXT"
-                },
-                {
-                    "name": "startTimeProperty",
-                    "label": "Start time property",
-                    "format": "TEXT"
-                },
-                {
-                    "name": "endTimeProperty",
-                    "label": "End time property",
-                    "format": "TEXT"
-                }
-            ]
-        },
-        {
-            "name": "defaultViewMode",
-            "label": "Default view",
-            "format": "SELECT",
-            "defaultValue": "Monthly",
-            "source": [
-                {
-                    "key": "Daily",
-                    "value": "Daily"
-                },
-                {
-                    "key": "Weekly",
-                    "value": "Weekly"
-                },
-                {
-                    "key": "Monthly",
-                    "value": "Monthly"
-                }
-            ]
-        },
-        {
-            "name": "nowIndicator",
-            "label": "Show current day",
-            "format": "BOOLEAN",
-            "defaultValue": true
-        },
-        {
-            "name": "weekendIndicator",
-            "label": "Show week-ends",
-            "format": "BOOLEAN",
-            "defaultValue": true
-        },
-        {
-            "format": "LABEL",
-            "label": "About",
-            "name": "PegaAboutLabel",
-            "variant": "h3"
-        },
-        {
-            "format": "LABEL",
-            "label": "Pega_Extensions 5.0.6, Thu Nov 12 2026, 26.1.1-105720",
-            "name": "PegaAboutData",
-            "variant": "primary"
-        }
-    ],
-    "defaultConfig": {
-        "heading": "Calendar",
-        "dataPage": "",
-        "defaultViewMode": "Monthly",
-        "dateProperty": "SessionDate",
-        "startTimeProperty": "StartTime",
-        "endTimeProperty": "EndTime"
+  "name": "Pega_Extensions_Calendar",
+  "label": "Calendar",
+  "description": "Calendar",
+  "organization": "Pega",
+  "version": "5.0.7",
+  "library": "Extensions",
+  "allowedApplications": [],
+  "componentKey": "Pega_Extensions_Calendar",
+  "type": "Widget",
+  "subtype": [
+    "PAGE",
+    "CASE"
+  ],
+  "properties": [
+    {
+      "name": "heading",
+      "label": "Heading",
+      "format": "TEXT"
     },
-    "buildDate": "2026-11-12T21:27:17.656Z",
-    "infinityVersion": "26.1.1-105720",
-    "packageCosmosVersion": "9.25.1-11"
+    {
+      "name": "dataPage",
+      "label": "Data Page name",
+      "format": "TEXT"
+    },
+    {
+      "name": "createClassname",
+      "label": "Create case className",
+      "format": "TEXT"
+    },
+    {
+      "label": "Date Fields Configuration",
+      "format": "GROUP",
+      "properties": [
+        {
+          "name": "dateProperty",
+          "label": "Date Property",
+          "format": "TEXT"
+        },
+        {
+          "name": "startTimeProperty",
+          "label": "Start time property",
+          "format": "TEXT"
+        },
+        {
+          "name": "endTimeProperty",
+          "label": "End time property",
+          "format": "TEXT"
+        }
+      ]
+    },
+    {
+      "name": "defaultViewMode",
+      "label": "Default view",
+      "format": "SELECT",
+      "defaultValue": "Monthly",
+      "source": [
+        {
+          "key": "Daily",
+          "value": "Daily"
+        },
+        {
+          "key": "Weekly",
+          "value": "Weekly"
+        },
+        {
+          "key": "Monthly",
+          "value": "Monthly"
+        }
+      ]
+    },
+    {
+      "name": "nowIndicator",
+      "label": "Show current day",
+      "format": "BOOLEAN",
+      "defaultValue": true
+    },
+    {
+      "name": "weekendIndicator",
+      "label": "Show week-ends",
+      "format": "BOOLEAN",
+      "defaultValue": true
+    },
+    {
+      "format": "LABEL",
+      "label": "About",
+      "name": "PegaAboutLabel",
+      "variant": "h3"
+    },
+    {
+      "format": "LABEL",
+      "label": "Pega_Extensions 5.0.7, Tue Dec 15 2026, 26.1.2-109986",
+      "name": "PegaAboutData",
+      "variant": "primary"
+    }
+  ],
+  "defaultConfig": {
+    "heading": "Calendar",
+    "dataPage": "",
+    "defaultViewMode": "Monthly",
+    "dateProperty": "SessionDate",
+    "startTimeProperty": "StartTime",
+    "endTimeProperty": "EndTime"
+  },
+  "buildDate": "2026-12-15T15:55:38.423Z",
+  "infinityVersion": "26.1.2-109986",
+  "packageCosmosVersion": "9.48.2"
 }

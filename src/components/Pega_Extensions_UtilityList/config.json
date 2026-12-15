@@ -1,87 +1,87 @@
 {
-    "name": "Pega_Extensions_UtilityList",
-    "label": "Utility List",
-    "description": "List of objects for the utility column",
-    "organization": "Pega",
-    "version": "5.0.6",
-    "library": "Extensions",
-    "allowedApplications": [],
-    "componentKey": "Pega_Extensions_UtilityList",
-    "type": "Widget",
-    "subtype": [
-        "PAGE",
-        "CASE"
-    ],
-    "properties": [
-        {
-            "name": "heading",
-            "label": "Heading",
-            "format": "TEXT"
-        },
-        {
-            "name": "dataPage",
-            "label": "Data Page name",
-            "format": "TEXT"
-        },
-        {
-            "name": "setCaseID",
-            "label": "Pass case context to the Data page as parameter",
-            "format": "BOOLEAN"
-        },
-        {
-            "name": "iconName",
-            "label": "Icon",
-            "format": "SELECT",
-            "defaultValue": "clipboard",
-            "source": [
-                {
-                    "key": "information",
-                    "value": "information"
-                },
-                {
-                    "key": "polaris",
-                    "value": "polaris"
-                },
-                {
-                    "key": "clipboard",
-                    "value": "clipboard"
-                }
-            ]
-        },
-        {
-            "name": "primaryField",
-            "label": "Primary field",
-            "format": "TEXT"
-        },
-        {
-            "name": "secondaryFields",
-            "label": "Secondary fields (comma-separated)",
-            "format": "TEXT"
-        },
-        {
-            "name": "secondaryFieldTypes",
-            "label": "Secondary field types (comma-separated)",
-            "format": "TEXT"
-        },
-        {
-            "format": "LABEL",
-            "label": "About",
-            "name": "PegaAboutLabel",
-            "variant": "h3"
-        },
-        {
-            "format": "LABEL",
-            "label": "Pega_Extensions 5.0.6, Thu Nov 12 2026, 26.1.1-105720",
-            "name": "PegaAboutData",
-            "variant": "primary"
-        }
-    ],
-    "defaultConfig": {
-        "heading": "List of objects",
-        "setCaseID": false,
-        "iconName": "clipboard"
+  "name": "Pega_Extensions_UtilityList",
+  "label": "Utility List",
+  "description": "List of objects for the utility column",
+  "organization": "Pega",
+  "version": "5.0.7",
+  "library": "Extensions",
+  "allowedApplications": [],
+  "componentKey": "Pega_Extensions_UtilityList",
+  "type": "Widget",
+  "subtype": [
+    "PAGE",
+    "CASE"
+  ],
+  "properties": [
+    {
+      "name": "heading",
+      "label": "Heading",
+      "format": "TEXT"
     },
-    "buildDate": "2026-11-12T21:27:21.290Z",
-    "infinityVersion": "26.1.1-105720",
-    "packageCosmosVersion": "9.25.1-11"
+    {
+      "name": "dataPage",
+      "label": "Data Page name",
+      "format": "TEXT"
+    },
+    {
+      "name": "setCaseID",
+      "label": "Pass case context to the Data page as parameter",
+      "format": "BOOLEAN"
+    },
+    {
+      "name": "iconName",
+      "label": "Icon",
+      "format": "SELECT",
+      "defaultValue": "clipboard",
+      "source": [
+        {
+          "key": "information",
+          "value": "information"
+        },
+        {
+          "key": "polaris",
+          "value": "polaris"
+        },
+        {
+          "key": "clipboard",
+          "value": "clipboard"
+        }
+      ]
+    },
+    {
+      "name": "primaryField",
+      "label": "Primary field",
+      "format": "TEXT"
+    },
+    {
+      "name": "secondaryFields",
+      "label": "Secondary fields (comma-separated)",
+      "format": "TEXT"
+    },
+    {
+      "name": "secondaryFieldTypes",
+      "label": "Secondary field types (comma-separated)",
+      "format": "TEXT"
+    },
+    {
+      "format": "LABEL",
+      "label": "About",
+      "name": "PegaAboutLabel",
+      "variant": "h3"
+    },
+    {
+      "format": "LABEL",
+      "label": "Pega_Extensions 5.0.7, Tue Dec 15 2026, 26.1.2-109986",
+      "name": "PegaAboutData",
+      "variant": "primary"
+    }
+  ],
+  "defaultConfig": {
+    "heading": "List of objects",
+    "setCaseID": false,
+    "iconName": "clipboard"
+  },
+  "buildDate": "2026-12-15T15:55:41.725Z",
+  "infinityVersion": "26.1.2-109986",
+  "packageCosmosVersion": "9.48.2"
 }

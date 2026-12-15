@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PegaExtensionsNetworkDiagram, type NetworkDiagramProps } from './index';
 
 export default {
@@ -27,7 +27,6 @@ export default {
   parameters: {
     layout: 'fullscreen',
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

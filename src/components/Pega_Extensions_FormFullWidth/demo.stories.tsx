@@ -1,4 +1,4 @@
-import type { StoryObj } from '@storybook/react-webpack5';
+import type { StoryObj } from '@storybook/react-vite';
 import { Input } from '@pega/cosmos-react-core';
 import { PegaExtensionsFormFullWidth } from './index';
 
@@ -13,7 +13,6 @@ export default {
   },
   parameters: {
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

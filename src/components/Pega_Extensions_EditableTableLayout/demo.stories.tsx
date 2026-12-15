@@ -1,4 +1,4 @@
-import type { StoryObj } from '@storybook/react-webpack5';
+import type { StoryObj } from '@storybook/react-vite';
 import { PegaExtensionsEditableTableLayout, type TableLayoutProps } from './index';
 import { CurrencyInput, DateInput, Input } from '@pega/cosmos-react-core';
 
@@ -26,7 +26,6 @@ export default {
   },
   parameters: {
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

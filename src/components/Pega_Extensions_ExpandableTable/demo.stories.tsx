@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text } from '@pega/cosmos-react-core';
 import { PegaExtensionsExpandableTable, type ExpandableTableProps } from './index';
 
@@ -46,7 +46,6 @@ const meta: Meta<typeof PegaExtensionsExpandableTable> = {
   },
   parameters: {
     a11y: {
-      context: '#storybook-root',
       config: {
         rules: [
           {

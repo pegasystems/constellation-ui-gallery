@@ -1,90 +1,90 @@
 {
-    "name": "Pega_Extensions_FormWithVerticalStepper",
-    "label": "Form with Vertical Stepper",
-    "description": "Form with Vertical Stepper",
-    "organization": "Pega",
-    "version": "5.0.6",
-    "library": "Extensions",
-    "componentKey": "Pega_Extensions_FormWithVerticalStepper",
-    "type": "Template",
-    "subtype": "FORM",
-    "subtypeLabel": "FORM",
-    "icon": "DefaultForm.svg",
-    "properties": [
+  "name": "Pega_Extensions_FormWithVerticalStepper",
+  "label": "Form with Vertical Stepper",
+  "description": "Form with Vertical Stepper",
+  "organization": "Pega",
+  "version": "5.0.7",
+  "library": "Extensions",
+  "componentKey": "Pega_Extensions_FormWithVerticalStepper",
+  "type": "Template",
+  "subtype": "FORM",
+  "subtypeLabel": "FORM",
+  "icon": "DefaultForm.svg",
+  "properties": [
+    {
+      "format": "SELECT",
+      "name": "stepperPosition",
+      "label": "Stepper Position",
+      "defaultValue": "left",
+      "source": [
         {
-            "format": "SELECT",
-            "name": "stepperPosition",
-            "label": "Stepper Position",
-            "defaultValue": "left",
-            "source": [
-                {
-                    "key": "left",
-                    "value": "Left"
-                },
-                {
-                    "key": "right",
-                    "value": "Right"
-                }
-            ]
+          "key": "left",
+          "value": "Left"
         },
         {
-            "format": "SELECT",
-            "name": "NumCols",
-            "label": "Layout",
-            "defaultValue": "1",
-            "helperText": "Multi-column layouts will be collapsed in narrow displays",
-            "helperTextVisibility": "$this.NumCols != '1'",
-            "source": [
-                {
-                    "key": "1",
-                    "value": "1 column"
-                },
-                {
-                    "key": "2",
-                    "value": "2 column"
-                },
-                {
-                    "key": "3",
-                    "value": "3 column"
-                }
-            ]
-        },
-        {
-            "format": "INSTRUCTIONS"
-        },
-        {
-            "name": "Fields",
-            "label": "Fields",
-            "format": "CONTENTPICKER",
-            "allowCreatingGroup": true
-        },
-        {
-            "label": "Advanced",
-            "format": "GROUP",
-            "collapsible": true,
-            "defaultCollapsed": true,
-            "properties": [
-                {
-                    "name": "inheritParentLayout",
-                    "label": "Embedded Views inherit parent View's column layout",
-                    "format": "BOOLEAN"
-                }
-            ]
-        },
-        {
-            "format": "LABEL",
-            "label": "About",
-            "name": "PegaAboutLabel",
-            "variant": "h3"
-        },
-        {
-            "format": "LABEL",
-            "label": "Pega_Extensions 5.0.6, Thu Nov 12 2026, 26.1.1-105720",
-            "name": "PegaAboutData",
-            "variant": "primary"
+          "key": "right",
+          "value": "Right"
         }
-    ],
-    "buildDate": "2026-11-12T21:27:19.219Z",
-    "infinityVersion": "26.1.1-105720",
-    "packageCosmosVersion": "9.25.1-11"
+      ]
+    },
+    {
+      "format": "SELECT",
+      "name": "NumCols",
+      "label": "Layout",
+      "defaultValue": "1",
+      "helperText": "Multi-column layouts will be collapsed in narrow displays",
+      "helperTextVisibility": "$this.NumCols != '1'",
+      "source": [
+        {
+          "key": "1",
+          "value": "1 column"
+        },
+        {
+          "key": "2",
+          "value": "2 column"
+        },
+        {
+          "key": "3",
+          "value": "3 column"
+        }
+      ]
+    },
+    {
+      "format": "INSTRUCTIONS"
+    },
+    {
+      "name": "Fields",
+      "label": "Fields",
+      "format": "CONTENTPICKER",
+      "allowCreatingGroup": true
+    },
+    {
+      "label": "Advanced",
+      "format": "GROUP",
+      "collapsible": true,
+      "defaultCollapsed": true,
+      "properties": [
+        {
+          "name": "inheritParentLayout",
+          "label": "Embedded Views inherit parent View's column layout",
+          "format": "BOOLEAN"
+        }
+      ]
+    },
+    {
+      "format": "LABEL",
+      "label": "About",
+      "name": "PegaAboutLabel",
+      "variant": "h3"
+    },
+    {
+      "format": "LABEL",
+      "label": "Pega_Extensions 5.0.7, Tue Dec 15 2026, 26.1.2-109986",
+      "name": "PegaAboutData",
+      "variant": "primary"
+    }
+  ],
+  "buildDate": "2026-12-15T15:55:39.865Z",
+  "infinityVersion": "26.1.2-109986",
+  "packageCosmosVersion": "9.48.2"
 }
