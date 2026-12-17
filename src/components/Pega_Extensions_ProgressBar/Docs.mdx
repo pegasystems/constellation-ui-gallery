@@ -1,0 +1,200 @@
+import { Meta, Primary, Controls, Story } from '@storybook/addon-docs/blocks';
+import * as DemoStories from './demo.stories';
+
+<Meta of={DemoStories} />
+
+# Overview
+
+The Progress Bar widget shows how far a long-running piece of work has come, so people do not have to guess whether it is moving, stuck, or finished. It reads the progress from a data page that your application maintains, and it updates on screen without the user reloading the page.
+
+It helps your users and your operations team in three ways:
+
+- **It reassures people while they wait.** A bar that moves, with a percentage and a count such as `480 of 1200 completed`, replaces a blank screen or a spinner that never ends.
+- **It flags problems early.** Your application can switch the bar to a warning or an error as soon as work slows down or fails, so the right person can act before a deadline is missed.
+- **It reduces repeat work.** When users can see that a job is already running, they are less likely to resubmit it, keep refreshing the page, or contact support.
+
+The widget is a display only. It does not start, stop, or judge the work. Your application decides what the progress is and what state the work is in, and the widget shows it.
+
+## Business use cases
+
+| Scenario                                                        | Example                                                                                                                                | What the bar shows                                                    | Suggested setup                                                                  |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Batch runs such as statements, payments, or mass correspondence | A month-end run produces and delivers 1,200 customer statements, and an analyst watches it from the run's case.                        | Statements completed out of the total, and a warning if the run slows | **Push**, with the run switching the tone to warning or danger.                  |
+| Large imports into a case                                       | A claims handler uploads a spreadsheet of 5,000 claim lines, and each line is validated and created.                                   | Lines processed out of the total                                      | **Push**, so the count moves while the handler waits.                            |
+| Checklists with a known number of steps                         | A customer onboarding case needs five verification checks, completed by different teams over several days.                             | Checks passed out of five, such as `3 of 5 completed`                 | **Poll** every minute or so, or **load once** when the case opens.               |
+| Progress toward a target                                        | A campaign case tracks sales against a quarterly quota, and the data page marks the campaign as at risk when it falls behind schedule. | Percentage of the quota reached, in the warning tone when behind      | **Load once** or **poll**, with the data page providing the tone.                |
+| Waiting on an external system with no known duration            | A credit bureau check or an e-signature request is pending, and nobody can say how long it will take.                                  | A continuous animation, with no percentage                            | **Indeterminate only**, with helper text that says what the case is waiting for. |
+
+The widget is meant for work whose progress can be read from data. It is not a replacement for the case stage or status, and it has no controls to pause, cancel, or restart the work.
+
+## What your application provides
+
+The widget has no property of its own to bind. It reads one record from a data page that you name in **Data page name**. If the data page returns a list, the first record is used. The record holds up to four values, and you can change the property names in the widget settings if your data page uses different ones.
+
+| Information | Setting that names the property | Default name | What it means                                                                                 | If it is missing                                                                                                     |
+| ----------- | ------------------------------- | ------------ | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Progress    | **Value property name**         | `Value`      | How much work is done, in the same unit as the maximum, such as statements, lines, or checks. | The bar shows the continuous animation until a value arrives. A null, empty, or non-numeric value counts as missing. |
+| Start       | **Minimum property name**       | `Min`        | The value that means no work is done.                                                         | `0` is used.                                                                                                         |
+| Goal        | **Maximum property name**       | `Max`        | The value that means all work is done.                                                        | `100` more than the minimum is used, so the progress reads as a percentage.                                          |
+| Status      | **Tone property name**          | `Tone`       | How the work is going: `accent`, `success`, `warning`, or `danger`. See the tone table below. | The **Default progress tone** setting is used.                                                                       |
+
+A value outside the range is held to the minimum or the maximum, so the bar never overflows. The record is read afresh each time, so a value that is no longer in the record is treated as missing, and the bar goes back to the continuous animation.
+
+### Sample request and response
+
+The widget reads the data page with **no parameters**, in the context of the case or page it is placed on. The data page must therefore return the progress without needing any input. This is what the widget does for you, simplified:
+
+```js
+PCore.getDataApiUtils().getData('D_StatementRunProgress', {}, 'primary');
+```
+
+It then reads `data.data` from the response. That can be one record or a list, and the first record of a list is used. Here is a response for a month-end statement run that is under way, with the default property names:
+
+```json
+{
+  "data": {
+    "data": [
+      {
+        "RunId": "RUN-2026-12",
+        "Value": 480,
+        "Min": 0,
+        "Max": 1200,
+        "Tone": ""
+      }
+    ]
+  }
+}
+```
+
+The widget shows `On track`, `40%`, and `480 of 1200 completed`. Properties it does not know, such as `RunId`, are ignored, and an empty or unknown `Tone` means the **Default progress tone** is used.
+
+The record changes as the work goes on. These are the records of the statement run example, one for each stage:
+
+| Stage              | Record                                                        | What the widget shows                        |
+| ------------------ | ------------------------------------------------------------- | -------------------------------------------- |
+| Waiting for a slot | `{ "Min": 0, "Max": 1200 }`                                   | The continuous animation                     |
+| Running normally   | `{ "Value": 480, "Min": 0, "Max": 1200 }`                     | `On track`, `40%`                            |
+| Slowed down        | `{ "Value": 504, "Min": 0, "Max": 1200, "Tone": "warning" }`  | `At risk`, `42%`, in the warning tone        |
+| Failed             | `{ "Value": 588, "Min": 0, "Max": 1200, "Tone": "danger" }`   | `Needs attention`, `49%`, in the danger tone |
+| Finished           | `{ "Value": 1200, "Min": 0, "Max": 1200, "Tone": "success" }` | `Complete`, in the success tone              |
+
+If your data page uses other property names, name them in the widget settings. For a record like this one, set **Value property name** to `Completed`, **Minimum property name** to `Start`, **Maximum property name** to `Total`, and **Tone property name** to `Status`:
+
+```json
+{
+  "data": {
+    "data": [{ "Completed": 42, "Start": 20, "Total": 100, "Status": "warning" }]
+  }
+}
+```
+
+The widget shows `At risk`, `28%`, and `22 of 80 completed`, because the range runs from 20 to 100.
+
+A record that cannot be used does not break the widget:
+
+- A `Value` that is missing, `null`, empty, or not a number keeps the bar in the continuous animation.
+- A `Min` or `Max` that is missing or not a number falls back to the defaults in the table above.
+- A `Tone` other than `accent`, `success`, `warning`, or `danger` is ignored.
+
+## How the bar stays current
+
+**Update strategy** decides when the widget reads the data page. In every case, the widget reads it once when it appears.
+
+| Strategy                           | When progress refreshes                                                                                                                                                                                       | Choose it when                                                                                    |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **Push (PCore messaging service)** | Each time the Pega messaging service delivers a message for the current case (matcher `CASE`, with the case ID). On a page that has no case, each time the data page is updated (matcher `DATAPAGE_UPDATED`). | The work changes often and users are watching, for example a run that reports every second or so. |
+| **Poll on an interval**            | Every **Refresh interval** seconds. The default is 30 seconds and the minimum is 10, whether or not anything changed.                                                                                         | Your application cannot publish messages, or a refresh every minute or so is soon enough.         |
+| **Load once on page load**         | Never again after the first read. Users see newer progress when they reload the page.                                                                                                                         | The value rarely changes while the page is open, such as progress toward a quarterly target.      |
+
+With **Push**, the widget only listens. Your application has to publish a message with the matcher and criteria above each time the progress changes, in the same way as for the Event Listener widget, whose documentation includes a sample activity. If the messaging service is not available, the widget polls at the **Refresh interval** instead, so the bar keeps moving.
+
+## Status and tone
+
+The tone tells users, at a glance and in words, whether the work needs attention. Your application sets it through the data page. The widget never works out for itself that something is late or has failed, so the rules for that, such as "no progress for ten minutes", belong in your job or in the data page logic.
+
+| Tone      | Typical business meaning                                       | Status shown above the bar |
+| --------- | -------------------------------------------------------------- | -------------------------- |
+| `accent`  | Work is progressing normally. This is the default.             | On track                   |
+| `warning` | Work is slower than expected or at risk of missing a deadline. | At risk                    |
+| `danger`  | Work has stopped or failed, and someone needs to act.          | Needs attention            |
+| `success` | Work finished as planned.                                      | On track                   |
+
+When the progress reaches the maximum, the status always reads `Complete`, whatever the tone, so `success` is normally sent together with the final value. Before that point, the `success` tone is only a color and the status reads `On track`. Progress below the maximum never reads `Complete`: 1,199 of 1,200 reads `99%`, not `Complete`. The status and the percentage appear above the bar when **Show status and percentage** is on, and the count below it when **Show completed fraction** is on. Neither is shown while the bar is in its continuous animation, because there is nothing to report yet.
+
+The status is written in words and not only in color, so users who cannot tell the colors apart get the same message. It is also part of the progress bar's spoken value, so screen reader users hear it even when **Show status and percentage** is off.
+
+<Primary />
+
+## Props
+
+<Controls />
+
+## Example: a month-end statement run
+
+Every month-end, a batch run creates and delivers a statement for each of 1,200 customers. An operations analyst opens the run's case to see how it is going and whether anything needs their attention. The run reports its progress to the data page `D_StatementRunProgress`, with the number of statements finished as the **Value** and `1200` as the **Max**. The widget uses **Push**, so the bar moves each time the run publishes an update.
+
+The run goes through these stages. Only what the data page returns changes. The widget needs no other input.
+
+| Stage              | What the run reports                                    | What the analyst sees                                                                     | What it means for them                                                          |
+| ------------------ | ------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Waiting for a slot | No value yet                                            | The continuous animation, with no percentage                                              | The run is accepted and queued. Nothing to do yet.                              |
+| Running normally   | The value rises and no tone is set                      | The bar fills, `On track`, and a count such as `480 of 1200 completed`                    | The run is healthy. No action needed.                                           |
+| Slowed down        | The value stops rising and the tone is `warning`        | The bar turns to the warning tone and reads `At risk`                                     | Someone should check the document service before the delivery deadline.         |
+| Recovered          | The value rises again and no tone is set                | The bar returns to the normal tone and reads `On track`                                   | The problem has cleared by itself or has been fixed.                            |
+| Failed             | The value stops and the tone is `danger`                | The bar turns to the danger tone and reads `Needs attention`, still showing `588 of 1200` | Delivery has stopped and 612 customers have no statement. An operator must act. |
+| Finished           | The value reaches the maximum and the tone is `success` | A full bar that reads `Complete` and `1200 of 1200 completed`                             | All customers have their statements.                                            |
+
+The example below plays the run that finishes cleanly. To see the run that slows down and then recovers, or the run that fails, open the **Job Lifecycle** story and choose a scenario in its Controls panel. The list under the bar shows each update the run reported, in order, so you can match every change on the bar to the data behind it. **Replay** starts the chosen run again.
+
+<Story of={DemoStories.JobLifecycle} />
+
+## Setting it up
+
+1. Make sure your application keeps a data page up to date with the progress of the work, with the information in the table above. The job, or an activity it triggers, updates the underlying data as it goes.
+2. Add the widget to the case view or page where people look for the status. Set **Label** and **Data page name**. Add **Helper text** to say in plain words what the bar measures.
+3. If your data page uses other property names, set the **Value**, **Minimum**, **Maximum**, and **Tone property name** settings to match.
+4. Choose the **Update strategy**. For **Push**, make your application publish a message for the case (matcher `CASE`, criteria `caseId`) each time the progress changes. For **Poll on an interval**, set the **Refresh interval**.
+5. Optional: set the **Default progress tone**, the **Bar size**, and whether to show the status, percentage, and completed count.
+
+For work with nothing to measure, turn on **Indeterminate only**. The widget then skips the data page and every refresh, and shows a continuous animation with the label and helper text. Use it for waits where users only need to know that the work is still in progress.
+
+## What users should expect
+
+- Until the first read succeeds, the widget shows the continuous animation. It then switches to the real progress.
+- If a refresh fails, for example because of a short network problem, the bar keeps the last known progress and does not go blank.
+- If the very first read fails, for example because the data page name is wrong, the widget cannot tell the difference and stays in the continuous animation. If a bar never leaves it, check the data page name and the property names.
+- The bar is exposed to assistive technology as a progress bar with its current, minimum, and maximum values, and with a text equivalent that includes the status, such as `42% complete, At risk`, or `In progress` while the bar is in its continuous animation. The helper text is attached to it as its description.
+- When a user's device is set to reduce motion, the glow, the light sweep, and the smooth fill transition are turned off. The continuous state becomes a still, striped bar. Progress and status are shown as usual.
+- The built-in words such as `On track`, `At risk`, `Needs attention`, and `Complete` go through Pega localization and are listed in the component's localization file, so they can be translated.
+
+## More examples
+
+### Finished work
+
+A backup job that has processed all of its records. The data page returns the success tone, and the bar reads `Complete`.
+
+<Story of={DemoStories.Complete} />
+
+### Work that is at risk, with custom property names
+
+A synchronization job whose data page uses its own property names (`Completed`, `Start`, `Total`, and `Status`) and returns the warning tone. The bar uses the large size.
+
+<Story of={DemoStories.AtRisk} />
+
+### Refreshing on an interval
+
+For a backend that cannot publish messages. The data page is read every 10 seconds, whether or not anything changed.
+
+<Story of={DemoStories.PollingInterval} />
+
+### Loading once
+
+For progress that changes rarely, such as a report or a target. The data page is read when the page opens, and users reload the page to see newer progress.
+
+<Story of={DemoStories.LoadOnce} />
+
+### Waiting with no measure of progress
+
+For waits where the duration is unknown. Nothing is read from a data page, and the bar shows a continuous animation.
+
+<Story of={DemoStories.Continuous} />

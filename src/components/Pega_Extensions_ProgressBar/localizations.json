@@ -1,0 +1,11 @@
+{
+  "fields": {
+    "On track": "On track",
+    "At risk": "At risk",
+    "Needs attention": "Needs attention",
+    "Complete": "Complete",
+    "In progress": "In progress",
+    "{completed} of {total} completed": "{completed} of {total} completed",
+    "{percentage}% complete": "{percentage}% complete"
+  }
+}
