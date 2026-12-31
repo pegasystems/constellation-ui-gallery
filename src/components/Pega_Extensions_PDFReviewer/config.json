@@ -1,0 +1,89 @@
+{
+  "name": "Pega_Extensions_PDFReviewer",
+  "label": "PDF Reviewer",
+  "description": "Review a PDF attached to a case: highlight text, search, and discuss each highlight in comment threads. The review is stored in the case and in an annotated copy of the PDF.",
+  "organization": "Pega",
+  "version": "5.0.7",
+  "library": "Extensions",
+  "allowedApplications": [],
+  "componentKey": "Pega_Extensions_PDFReviewer",
+  "type": "Widget",
+  "subtype": [
+    "PAGE",
+    "CASE"
+  ],
+  "properties": [
+    {
+      "name": "title",
+      "label": "Title",
+      "format": "TEXT",
+      "defaultValue": "PDF review"
+    },
+    {
+      "name": "annotationsProperty",
+      "label": "Annotations property (text)",
+      "format": "PROPERTY",
+      "required": true
+    },
+    {
+      "name": "attachmentCategory",
+      "label": "Attachment category",
+      "format": "TEXT",
+      "defaultValue": "PDFReview"
+    },
+    {
+      "label": "Editing",
+      "format": "GROUP",
+      "properties": [
+        {
+          "name": "disableEditing",
+          "label": "Disable review editing",
+          "format": "BOOLEAN",
+          "defaultValue": false
+        },
+        {
+          "name": "restrictToAssignee",
+          "label": "Only the reviewer assigned to the current step can add to the review",
+          "format": "BOOLEAN",
+          "defaultValue": false,
+          "visibility": "($this.disableEditing = false)"
+        },
+        {
+          "name": "saveMode",
+          "label": "Save changes",
+          "format": "SELECT",
+          "defaultValue": "case",
+          "visibility": "($this.disableEditing = false)",
+          "source": [
+            {
+              "key": "case",
+              "value": "Immediately (Edit details action)"
+            },
+            {
+              "key": "form",
+              "value": "When the surrounding form is submitted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Conditions",
+      "format": "GROUP",
+      "properties": [
+        {
+          "name": "visibility",
+          "label": "Visibility",
+          "format": "VISIBILITY"
+        }
+      ]
+    }
+  ],
+  "defaultConfig": {
+    "title": "PDF review",
+    "attachmentCategory": "PDFReview",
+    "disableEditing": false,
+    "restrictToAssignee": false,
+    "saveMode": "case"
+  }
+}

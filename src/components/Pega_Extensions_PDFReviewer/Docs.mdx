@@ -1,0 +1,149 @@
+import { Meta, Primary, Controls, Story } from '@storybook/addon-docs/blocks';
+import * as DemoStories from './demo.stories';
+
+<Meta of={DemoStories} />
+
+# Overview
+
+The PDF Reviewer widget lets people review a PDF together inside a case. Reviewers highlight text in the document, comment on each highlight, and answer each other. The PDF and the discussion stay side by side, and the review is saved with the case.
+
+It helps your users in three ways:
+
+- **It keeps the discussion on the text it is about.** Every comment belongs to a highlight, and every highlight names its page and lines, so nobody has to describe where a problem is.
+- **It keeps a reliable record.** Every highlight, comment, and reply records who wrote it and when. Posted comments cannot be edited or deleted.
+- **It keeps the document and the review together.** The widget attaches a copy of the PDF to the case that contains the highlights and comments as standard PDF annotations, so they can also be read in other PDF tools.
+
+The widget does not route the case or approve the document. Your case type decides who reviews when, and what happens with the outcome.
+
+## Business use cases
+
+| Scenario                            | Example                                                                                               | How the widget is used                                                                                             |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Contract or policy review           | Legal and underwriting go through a draft policy and discuss single clauses.                          | Everyone who can edit the case comments at the same time.                                                          |
+| Review by several approvers in turn | Three managers sign off a loan agreement one after the other, and each one sees the earlier comments. | **Only the reviewer assigned to the current step can add to the review** is on, and the case type has three steps. |
+| Checking submitted evidence         | A claims handler marks the relevant passages of an expert report for a colleague.                     | Search for a term, highlight all matches, and explain once why they matter.                                        |
+| Reading a finished review           | An auditor opens a resolved case to see what was discussed.                                           | **Disable review editing** is on, so the review can be read and searched but not changed.                          |
+
+## What your application provides
+
+| Information            | Setting                  | What it is for                                                                                                                                                                        |
+| ---------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A text property        | **Annotations property** | Stores the review as JSON. Use a Paragraph (or long Text) property of the case type. A highlight takes about 200 to 400 characters plus its comments, so allow enough length.         |
+| An attachment category | **Attachment category**  | Holds the uploaded PDF and its annotated copies. It must be an attachment category of the case type, because Pega adds files only in categories it knows. The default is `PDFReview`. |
+| The Edit details view  | **Save changes**         | With the default setting, changes are saved with the Edit details action of the case. Pega accepts only fields of that view, so the annotations property must be part of it.          |
+
+### Sample review data
+
+This is the value of the annotations property for a review with one highlight and one comment. The boxes are fractions of the page size, so they do not depend on the zoom level.
+
+```json
+{
+  "version": 1,
+  "attachmentId": "LINK-ATTACHMENT ORG-WORK C-1!20260105T093000.000 GMT",
+  "fileName": "Agreement.pdf",
+  "highlights": [
+    {
+      "id": "5f0c",
+      "page": 3,
+      "text": "The insurer shall notify the policyholder",
+      "boxes": [{ "left": 0.12, "top": 0.4, "width": 0.5, "height": 0.02 }],
+      "createdBy": { "id": "rita@example.com", "name": "Rita Reviewer" },
+      "createdAt": "2026-01-06T14:08:00.000Z",
+      "location": { "page": 3, "startLine": 12, "endLine": 12 },
+      "comments": [
+        {
+          "id": "9b1d",
+          "body": "Within how many days?",
+          "createdAt": "2026-01-06T14:10:00.000Z",
+          "author": { "id": "rita@example.com", "name": "Rita Reviewer" },
+          "location": { "page": 3, "startLine": 12, "endLine": 12 }
+        }
+      ]
+    }
+  ]
+}
+```
+
+Do not change this value from other parts of your application. A review that cannot be read, for example because the property cut it off, is never overwritten: the widget shows an error and becomes read-only.
+
+<Primary />
+
+## Props
+
+<Controls />
+
+## How changes are saved
+
+**Save changes** decides when the review is written to the case.
+
+| Setting                                    | When the review is saved                                                                                             | Choose it when                                             |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| **Immediately (Edit details action)**      | After every change, with the Edit details action (`pyUpdateCaseDetails`). Users need permission to run it.           | The widget is on a case page. This is the default.         |
+| **When the surrounding form is submitted** | When the user submits the assignment that contains the widget. Until then, the changes are only kept in the browser. | The widget is part of a form that the user always submits. |
+
+- Each change is merged into the latest review of the case, so reviewers who work at the same time do not overwrite each other.
+- When a save fails, the change stays on the screen with a **Retry saving** button, and the widget also tries again by itself after a lost connection.
+- Shortly after a change is saved, the widget attaches a copy of the PDF that contains the whole review, named _file name - annotated date time.pdf_. Pega cannot replace the content of an attachment, so each update attaches a new copy and older copies are deleted. The previous copy, and the copy that was there when the case was opened, are kept for at least a day, because a file list that was not refreshed may still offer them. The uploaded PDF itself is never changed.
+- Pega can refuse Edit details once the work on a case is done, for example on a resolved case. New highlights and comments are then saved in the annotated PDF only, and the widget says so. They are copied to the annotations property when the case can be changed again. Until then, reports and rules that read the property do not see them.
+
+## Who can do what
+
+- Every highlight and comment records the signed-in operator. If Pega provides no operator ID, the review is read-only.
+- Posted comments and replies are permanent. Only the person who made a highlight can remove it, and only while it has no comments.
+- Removed highlights stay in the review data with a deletion stamp, so the history can be audited and concurrent saves do not bring them back.
+- With **Only the reviewer assigned to the current step can add to the review**, only operators who can perform the open assignment can add to the review. Everybody else can read and search. When no assignment is open, everyone can add to it again.
+
+This last setting and **Disable review editing** change what the widget offers; they are not security rules. Control access to the case, its attachments, and the Edit details action in Pega.
+
+## Example: three reviewers, one after the other
+
+A loan agreement is signed off by three reviewers. The case type has one assignment for each of them. The widget does not route the case; it follows the open assignment.
+
+| Step          | Rita Reviewer (first step)   | Olaf Other (second step)                                 | Mina Manager (third step)   |
+| ------------- | ---------------------------- | -------------------------------------------------------- | --------------------------- |
+| First         | Highlights text and comments | Reads                                                    | Reads                       |
+| Second        | Reads                        | Sees the comments of Rita, answers them, adds highlights | Reads                       |
+| Third         | Reads                        | Reads                                                    | Sees and answers everything |
+| All submitted | Can add to the review again  | Can add to the review again                              | Can add to the review again |
+
+In the example below, choose who is signed in, and use **Submit step** to route the case to the next reviewer.
+
+<Story of={DemoStories.SequentialReview} />
+
+## Setting it up
+
+1. Create the text property for the review on the case type, and add it to the Edit details view.
+2. Create the attachment category on the case type, or choose an existing one.
+3. Add the widget to the case page. Set the **Annotations property**, and the **Attachment category** if it is not `PDFReview`.
+4. Choose how to **Save changes**, and whether only the assigned reviewer can add to the review.
+5. Run a case: upload a PDF, highlight text, add a comment, and open the case again to check that the review was saved.
+
+## What users should expect
+
+### Reading and searching
+
+- The toolbar moves between pages, zooms, and fits the page to the width of the viewer.
+- The search finds a word or phrase in the whole PDF, regardless of upper and lower case, and shows the number of matches. Enter and Shift + Enter move between them. It does not find text that continues on the next page, words that are hyphenated at the end of a line, or text in scanned images.
+- **Highlight all matches** highlights up to 1,000 matches at once. They share one comment thread.
+
+### Highlighting and commenting
+
+- Select text with the mouse, touch, or keyboard, and choose **Highlight**. A selection stays within one page. Scanned pages have no text to select unless text recognition (OCR) was applied to the PDF.
+- Point at a highlight to read its comments. Click it to keep them open and to select its thread in the review panel. Every highlight can also be reached with the keyboard in the review panel.
+- Reviewers can highlight the same text, and each highlight has its own thread. Highlights that were made with other PDF tools are shown too and can be commented on.
+- Ctrl + Enter adds a comment, Ctrl + Z undoes your last highlight or removal, and Escape cancels a selection. The browser asks before the page is closed while a comment is typed but not added.
+
+### Replacing the PDF
+
+- Uploading another PDF asks for confirmation. The highlights and comments of the previous PDF move to **Review history** and stay readable.
+- Highlights are shown only on the PDF they were made on. If that attachment was removed from the case, they are listed without the document.
+
+### Special documents
+
+- Encrypted PDFs cannot be annotated. Their review is saved in the case only, and the widget says so.
+- An annotated copy of a digitally signed PDF no longer has a valid signature. The signature of the uploaded PDF is not affected.
+- Only the pages near the visible area are rendered, so long documents can be reviewed. Very large pages can take a moment to appear.
+
+### Localization
+
+The words of the widget go through Pega localization and are listed in the component's localization file, so they can be translated. Placeholders such as `{0}` are replaced with values.
